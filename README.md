@@ -118,7 +118,7 @@ Comparativo direto lado a lado entre a versão anterior publicada em produção 
 - **Tipografia única (`Manrope`):** aplicada globalmente em `--font-sans` e `--font-display` via `@theme` no `src/index.css`, mantendo legibilidade em títulos e formulários (`≥ 16px` em inputs móveis para evitar zoom automático no iOS).
 - **Composição vetorial em HTML/CSS:** o recorte da fotografia institucional com o bloco **+40 anos de experiência** na Home usa `<clipPath>` SVG vetorial e HTML semântico para nitidez em qualquer resolução.
 - **Motion UI acessível:** transições em `cubic-bezier(0.16, 1, 0.3, 1)` inspiradas no padrão NuvemUP e encapsuladas em `<MotionConfig reducedMotion="user">`.
-- **Higiene e otimização de código (Ponytail):** zero código morto, remoção de catálogos duplicados obsoletos, remoção de props e classes CSS não utilizadas, e scroll-lock acessível com fechamento via `Escape` em modais.
+- **Arquitetura enxuta e manutenção:** remoção de código legado sem uso, componentes modulares sem duplicação, bloqueio de rolagem em fundo de modais e fechamento acessível via `Esc`.
 
 ---
 

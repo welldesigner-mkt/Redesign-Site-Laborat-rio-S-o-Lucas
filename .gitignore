@@ -1,10 +1,7 @@
 node_modules/
-build/
 dist/
+build/
 coverage/
-.playwright-cli/
-.aistudio/
-.vscode/
 .DS_Store
 *.log
 *.tsbuildinfo
