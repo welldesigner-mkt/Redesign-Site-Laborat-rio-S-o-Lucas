@@ -1,77 +1,124 @@
 <div align="center">
 
-<h1>Laboratório São Lucas — Redesign Web Experience</h1>
+<p align="right">
+  <strong>🇧🇷 Português</strong> · <a href="./README.en.md">🇺🇸 English Version</a>
+</p>
+
+<a href="https://saolucas.net/site/" target="_blank" rel="noreferrer">
+  <img src="./.github/assets/readme-banner.png" alt="Laboratório São Lucas — Redesign Web Desktop e Mobile" width="100%" />
+</a>
+
+<br /><br />
+
+# Laboratório São Lucas | Redesign & Front-End Case Study
+
+**Qualidade, tecnologia e acolhimento para uma vida mais saudável — agora em uma arquitetura web moderna de `1440px`, com busca instantânea em 370 exames laboratoriais.**
 
 <p>
-  <strong>Qualidade, tecnologia e acolhimento para uma vida mais saudável.</strong><br />
-  Redesign completo do site institucional do Laboratório São Lucas (Teresópolis/RJ), evoluindo a presença digital do site legado em <a href="https://saolucas.net/site/">saolucas.net/site</a> para uma arquitetura moderna em React + TypeScript em container de <code>1440px</code>, tipografia <strong>Manrope</strong> e Motion UI.
+  <a href="https://saolucas.net/site/" target="_blank" rel="noreferrer">
+    <img src="https://img.shields.io/badge/Site_Legado_(Refer%C3%AAncia)_%E2%86%97-141F48?style=for-the-badge&logo=wordpress&logoColor=2BB0ED" alt="Site Legado saolucas.net/site" />
+  </a>
 </p>
 
 <p>
-  <strong>Português</strong> · <a href="./README.en.md">English</a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-081130?style=for-the-badge&logo=react&logoColor=2BB0ED" alt="React 19" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-Strict-081130?style=for-the-badge&logo=typescript&logoColor=2BB0ED" alt="TypeScript" /></a>
+  <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind_CSS-v4-081130?style=for-the-badge&logo=tailwindcss&logoColor=2BB0ED" alt="Tailwind CSS v4" /></a>
+  <a href="https://vitejs.dev/"><img src="https://img.shields.io/badge/Vite-8-081130?style=for-the-badge&logo=vite&logoColor=FFFFFF" alt="Vite" /></a>
+  <a href="https://motion.dev/"><img src="https://img.shields.io/badge/Motion-12-081130?style=for-the-badge&logo=framer&logoColor=FFFFFF" alt="Motion" /></a>
+  <a href="https://www.figma.com/"><img src="https://img.shields.io/badge/Figma-Prototype-081130?style=for-the-badge&logo=figma&logoColor=2BB0ED" alt="Figma" /></a>
 </p>
 
 <p>
-  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-26347A?style=for-the-badge&logo=react&logoColor=2BB0ED" alt="React 19" /></a>
-  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-Strict-26347A?style=for-the-badge&logo=typescript&logoColor=2BB0ED" alt="TypeScript" /></a>
-  <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind_CSS-v4-26347A?style=for-the-badge&logo=tailwindcss&logoColor=2BB0ED" alt="Tailwind CSS v4" /></a>
-  <a href="https://vitejs.dev/"><img src="https://img.shields.io/badge/Vite-8-26347A?style=for-the-badge&logo=vite&logoColor=FFFFFF" alt="Vite" /></a>
-  <a href="https://motion.dev/"><img src="https://img.shields.io/badge/Motion-12-26347A?style=for-the-badge&logo=framer&logoColor=FFFFFF" alt="Motion" /></a>
-  <a href="https://www.figma.com/"><img src="https://img.shields.io/badge/Figma-Prototype-26347A?style=for-the-badge&logo=figma&logoColor=2BB0ED" alt="Figma" /></a>
-</p>
-
-<p>
-  <a href="#contexto-do-redesign">Contexto do Redesign</a> ·
+  <a href="#contexto-e-problema-resolvido">Contexto</a> ·
+  <a href="#preview-em-execução">Preview em Execução</a> ·
   <a href="#antes-vs-depois">Antes vs. Depois</a> ·
   <a href="#do-figma-ao-código">Do Figma ao Código</a> ·
   <a href="#stack--performance">Stack & Performance</a> ·
-  <a href="#executando-localmente">Executando Localmente</a>
+  <a href="#executando-localmente">Execução</a>
 </p>
 
 </div>
 
+> **Contexto de Portfólio:** Este projeto é um **redesign completo do site oficial anterior do Laboratório São Lucas ([saolucas.net/site](https://saolucas.net/site/))**, construído originalmente em WordPress/Divi. Todos os ativos visuais reais (equipe, unidades e 15 convênios) e o manual clínico com 370 exames foram preservados e migrados para uma SPA moderna em React + TypeScript.
+
 ---
 
-## Contexto do Redesign
+## Contexto e Problema Resolvido
 
-O **Laboratório São Lucas** atua em Teresópolis/RJ desde 1980 em medicina diagnóstica, atendendo pacientes presenciais, coleta domiciliar e convênios. Este projeto de portfólio nasce como um **redesign completo do site anterior oficial ([saolucas.net/site](https://saolucas.net/site/))**, originalmente construído em WordPress/Divi.
+O **Laboratório São Lucas** atua em Teresópolis (RJ) desde 1980 em medicina diagnóstica, atendendo pacientes presenciais, coleta domiciliar e 15 convênios médicos.
 
-A proposta foi modernizar a experiência visual e a velocidade de navegação sem perder o patrimônio informativo da marca:
-- **Home redesenhada em `1440px`:** estruturada a partir do protótipo navegável no Figma, destacando equipe, história (+40 anos de experiência), atalhos rápidos de serviço, convênios aceitos em marquee contínuo, unidades e avaliações reais do Google.
-- **Preservação integral do conteúdo oficial:** migração completa das páginas de `Sobre nós`, `Unidades`, `Coleta domiciliar`, `Convênios` (15 planos aceitos), `Resultados` (portais LisNet e Shift) e do **Manual de Exames completo ([saolucas.net/site/exames/](https://saolucas.net/site/exames/))**, com **370 exames laboratoriais** indexados de A a V.
+**O que este redesign resolve em relação ao site legado:**
+
+- **Transforma uma parede de texto em um catálogo visual pesquisável:** o manual oficial de **370 exames laboratoriais** ([saolucas.net/site/exames/](https://saolucas.net/site/exames/)) deixou de ser uma página estática pesada sem filtro para se tornar uma interface em grade de 3 colunas com busca em tempo real, índice alfabético `A–V` e modal clínico estruturado.
+- **Unifica a navegação em `1440px`:** barra superior fixa e limpa com 6 rotas essenciais (`Sobre nós`, `Unidades`, `Exames`, `Coleta Domiciliar`, `Resultados` e `Convênios`), eliminando menus dispersos e ruído visual.
+- **Destaca os pontos de atendimento ativos:** evidencia em cards amplos as duas unidades ativas (**Matriz** e **Shopping Várzea**) e exibe os 15 convênios aceitos em marquee automático contínuo.
+- **Valida o agendamento de coleta domiciliar:** formulário com validação tipada que monta automaticamente a mensagem formatada para envio direto pelo WhatsApp oficial.
+
+---
+
+## Preview em Execução
+
+### Novo Redesign (`React 19 + Tailwind v4 · 1440px`)
+
+Navegação fluida pela Home, carrossel contínuo de convênios, destaque das unidades, busca em tempo real no catálogo `/exames` e abertura das orientações clínicas completas:
+
+<div align="center">
+  <img src="./.github/assets/sao-lucas-demo.gif" alt="Demonstração em vídeo do novo site do Laboratório São Lucas: Home, busca de exames e modal de preparo" width="100%" />
+</div>
+
+### Site Legado de Origem (`saolucas.net/site/`)
+
+Registro visual do site WordPress/Divi original utilizado como ponto de partida para o projeto de redesign, evidenciando o layout anterior e a lista estática de exames sem filtro:
+
+<div align="center">
+  <img src="./.github/assets/legacy-demo.gif" alt="Navegação no site legado em WordPress (saolucas.net/site/) e na página estática de exames" width="100%" />
+</div>
 
 ---
 
 ## Antes vs. Depois
 
-| Dimensão | Site Legado (`saolucas.net/site/`) | Novo Redesign (`React + Vite + Tailwind v4`) |
+Comparativo direto lado a lado entre a versão anterior publicada em produção (`WordPress / Divi`) e o novo redesign construído a partir do protótipo no **Figma**:
+
+<div align="center">
+  <img src="./.github/assets/antes-vs-depois.png" alt="Comparativo visual lado a lado entre o site legado saolucas.net/site e o novo redesign em React 19" width="100%" />
+</div>
+
+| Dimensão | Site Legado (`saolucas.net/site/`) | Novo Redesign (`React 19 + Vite 8 + Tailwind v4`) |
 | :--- | :--- | :--- |
-| **Plataforma & Stack** | WordPress + Divi builder com carregamento acoplado de página inteira | SPA em **React 19 + TypeScript + Vite 8** com code splitting (`React.lazy` em `/exames`) |
-| **Catálogo de Exames** | Página única estática de 700 KB com 370 exames empilhados sem filtro instantâneo | Página dedicada `/exames` com **busca em tempo real**, **índice A–V**, acordes acessíveis e tabela estruturada (*Material, Sinônimo, Método, Prazo, Coleta, Interpretação e Referência*) |
-| **Hierarquia Visual & Largura** | Layout WordPress clássico com blocos fragmentados | Grade consistente em **`1440px`**, tipografia única **Manrope**, alto contraste e fotografia real das unidades e equipe |
-| **Fluxos de Conversão** | Links simples sem validação prévia | Formulário validado de coleta domiciliar com mensagem formatada pronta para WhatsApp e modal interativo acessível (`Esc` e foco) |
-| **Unidades & Convênios** | Listagem textual com unidade legada desatualizada | Destaque visual limpo para as duas unidades ativas (**Matriz** e **Shopping Várzea**) + carrossel contínuo com os 15 convênios aceitos |
+| **Arquitetura** | WordPress + Divi com carregamento acoplado de página única | SPA em **React 19 + TypeScript** com *code splitting* (`React.lazy` em `/exames`) |
+| **Manual de Exames** | 370 exames empilhados em texto corrido sem busca instantânea | Grade visual de **3 colunas**, barra de busca no cabeçalho, índice `A–V` e modal clínico |
+| **Grid & Tipografia** | Blocos WordPress fragmentados e múltiplas fontes | Grid uniforme em **`1440px`**, tipografia única **Manrope** (`300–800`) e `tabular-nums` |
+| **Unidades & Convênios** | Listagem textual com referência desatualizada de unidade | Cards em destaque para **Matriz** e **Shopping Várzea** + marquee contínuo dos **15 convênios** |
+| **Conversão & WhatsApp** | Links simples sem estruturação de pedido | Formulário validado de coleta domiciliar com payload formatado para WhatsApp |
 
 ---
 
 ## Do Figma ao Código
 
+### Catálogo Visual de Exames (`/exames`)
+
+<div align="center">
+  <img src="./.github/assets/exames-preview.png" alt="Catálogo visual de exames laboratoriais com campo de busca em destaque e grade em 3 colunas" width="100%" />
+</div>
+
 ### Paleta de Cores
 
 | Token | Hex | Aplicação na Interface |
 | :--- | :--- | :--- |
-| **Royal Indigo** | `#26347A` | Hero principal, barra de navegação e cabeçalhos internos |
-| **Midnight Navy** | `#081130` | Faixa superior da seção *Veja como podemos ajudar* e superfícies escuras |
-| **Sky Cyan** | `#2BB0ED` | Botões primários, kickers editoriais, ícones de serviço e setas direcionais |
-| **Ice Blue** | `#E1F2FE` | Cards de navegação rápida com alto contraste para leitura |
-| **WhatsApp Green** | `#1A9E52` | Botão flutuante e links diretos com ícone oficial do WhatsApp |
+| **Royal Indigo** | `#26347A` | Hero principal, barra de navegação fixa e cabeçalhos internos |
+| **Midnight Navy** | `#081130` | Faixa superior da seção *Veja como podemos ajudar* e contrastes escuros |
+| **Sky Cyan** | `#2BB0ED` | Botões primários, realces interativos e setas direcionais |
+| **Ice Blue** | `#E1F2FE` | Cards de serviços e ícones clínicos com leitura em alto contraste |
+| **WhatsApp Green** | `#1A9E52` | Botão flutuante e ações diretas com ícone vetorial oficial |
 
-### Tipografia e Decisões Visuais
+### Decisões de Interface & Engenharia
 
-- **Família tipográfica única:** fonte **Manrope** (`300` a `800`) carregada via Google Fonts e configurada em `@theme` (`--font-sans` e `--font-display`) no `src/index.css`.
-- **Container de `1440px`:** todas as seções, páginas internas e barra de navegação utilizam `max-w-[1440px]`.
-- **Composição técnica HTML/CSS:** o recorte da fotografia institucional com o bloco **+40 anos de experiência** na seção *Sobre nós* é construído diretamente em HTML, CSS e `<clipPath>` SVG vetorial para nitidez em qualquer resolução.
-- **Alinhamento numérico (`tabular-nums`):** aplicado em telefones, horários, registros profissionais e valores de referência dos exames.
+- **Tipografia única (`Manrope`):** aplicada globalmente em `--font-sans` e `--font-display` via `@theme` no `src/index.css`, mantendo legibilidade em títulos e formulários (`≥ 16px` em inputs móveis para evitar zoom automático no iOS).
+- **Composição vetorial em HTML/CSS:** o recorte da fotografia institucional com o bloco **+40 anos de experiência** na Home usa `<clipPath>` SVG vetorial e HTML semântico para nitidez em qualquer resolução.
+- **Motion UI acessível:** transições em `cubic-bezier(0.16, 1, 0.3, 1)` inspiradas no padrão NuvemUP e encapsuladas em `<MotionConfig reducedMotion="user">`.
+- **Higiene e otimização de código (Ponytail):** zero código morto, remoção de catálogos duplicados obsoletos, remoção de props e classes CSS não utilizadas, e scroll-lock acessível com fechamento via `Escape` em modais.
 
 ---
 
@@ -79,41 +126,42 @@ A proposta foi modernizar a experiência visual e a velocidade de navegação se
 
 ### Tecnologias e Ferramentas
 
-- **Interface & Rotas:** React 19 + TypeScript com navegação SPA sincronizada à URL (`/`, `/sobre`, `/unidades`, `/exames`, `/coleta-domiciliar`, `/convenios`, `/resultados`).
-- **Estilização:** Tailwind CSS v4 (`@tailwindcss/vite`) com tokens tipográficos em `src/index.css`.
-- **Animações:** Motion (`motion/react`) respeitando `prefers-reduced-motion` (`<MotionConfig reducedMotion="user">`).
-- **Qualidade & Testes:** funções puras de roteamento, filtro de exames/convênios e validação isoladas em `src/data/saoLucasData.ts` e verificadas com `node:test` (`npm test`).
+- **Interface & Rotas:** React 19 + TypeScript sincronizado via History API (`/`, `/sobre`, `/unidades`, `/exames`, `/coleta-domiciliar`, `/convenios`, `/resultados`).
+- **Estilização:** Tailwind CSS v4 (`@tailwindcss/vite`) com tokens centralizados em `src/index.css`.
+- **Animações:** Motion (`motion/react`) respeitando `prefers-reduced-motion`.
+- **Qualidade & Testes:** funções puras de roteamento, filtro de exames/convênios e validação de formulários testadas via `node:test` (`npm test`).
 
 ### Estrutura de Pastas
 
 ```text
 laboratorio-sao-lucas/
+├── .github/
+│   └── assets/                        # Banner desktop/mobile, comparativo Antes vs Depois e GIFs
 ├── src/
-│   ├── assets/sao-lucas/          # Logos oficiais, fotos da equipe/unidades e 15 convênios
+│   ├── assets/sao-lucas/              # Logos oficiais, fotos da equipe/unidades e 15 convênios
 │   ├── components/
-│   │   ├── pages/                 # Páginas internas (Sobre, Unidades, Exames, Coleta, Convênios, Resultados)
-│   │   ├── AboutSection.tsx       # Seção Sobre Nós com recorte SVG vetorial +40 anos em HTML/CSS
-│   │   ├── FloatingWhatsApp.tsx   # Botão flutuante Fale conosco
-│   │   ├── Footer.tsx             # Rodapé institucional, atalhos e horários
-│   │   ├── HeroSection.tsx        # Hero 1440px com foto em altura total e CTA WhatsApp
-│   │   ├── InsurancesSection.tsx  # Carrossel automático contínuo de convênios
-│   │   ├── InteractiveModal.tsx   # Modal acessível para dicas, contato e detalhes da unidade
-│   │   ├── Navbar.tsx             # Barra fixa 1440px com menu mobile
-│   │   ├── ParallaxReveal.tsx     # Wrapper sutil de entrada por rolagem (Motion UI)
-│   │   ├── SaoLucasLogo.tsx       # Renderização da logomarca oficial
-│   │   ├── ServicesSection.tsx    # Cards "Veja como podemos ajudar"
-│   │   ├── TestimonialsSection.tsx# Avaliações de pacientes no Google
-│   │   ├── UnitsSection.tsx       # Cards Matriz e Shopping Várzea na Home
-│   │   └── WhatsAppIcon.tsx       # Ícone vetorial oficial do WhatsApp
+│   │   ├── pages/                     # SobrePage, UnidadesPage, ExamesPage, ColetaPage, ConveniosPage, ResultadosPage
+│   │   ├── AboutSection.tsx           # História e composição vetorial HTML/CSS "+40 anos"
+│   │   ├── FloatingWhatsApp.tsx       # Botão flutuante com ícone vetorial oficial
+│   │   ├── Footer.tsx                 # Rodapé institucional, atalhos e horários
+│   │   ├── HeroSection.tsx            # Hero 1440px com fotografia em altura total
+│   │   ├── InsurancesSection.tsx      # Marquee contínuo automático dos 15 convênios
+│   │   ├── InteractiveModal.tsx       # Modal acessível (contato e detalhes das unidades)
+│   │   ├── Navbar.tsx                 # Barra fixa 1440px e menu mobile acessível
+│   │   ├── ParallaxReveal.tsx         # Animações sutis de entrada com suporte a reduced-motion
+│   │   ├── SaoLucasLogo.tsx           # Logomarca oficial do laboratório
+│   │   ├── ServicesSection.tsx        # Cards interativos "Veja como podemos ajudar"
+│   │   ├── TestimonialsSection.tsx    # Avaliações verificadas de pacientes no Google
+│   │   ├── UnitsSection.tsx           # Cards Matriz e Shopping Várzea na Home
+│   │   └── WhatsAppIcon.tsx           # Ícone SVG oficial do WhatsApp
 │   ├── data/
-│   │   ├── examsManual.ts         # 370 exames migrados de saolucas.net/site/exames/ (A–V)
-│   │   ├── saoLucasData.ts        # Catálogo, rotas, unidades, convênios e validações puras
-│   │   └── saoLucasData.test.ts   # Testes unitários (node:test)
-│   ├── App.tsx                    # Roteamento, lazy-loading de /exames e modais
-│   └── index.css                  # Tokens Tailwind v4, Manrope e regras de animação
+│   │   ├── examsManual.ts             # 370 exames laboratoriais migrados de saolucas.net/site/exames/
+│   │   ├── saoLucasData.ts            # Rotas, unidades, convênios, avaliações e validações puras
+│   │   └── saoLucasData.test.ts       # Testes unitários (node:test)
+│   ├── App.tsx                        # Orquestração de rotas, lazy-loading de /exames e modais
+│   └── index.css                      # Tokens Tailwind v4, Manrope e transições
 ├── index.html
 ├── LICENSE
-├── metadata.json
 ├── package.json
 ├── README.md
 └── README.en.md

@@ -62,10 +62,7 @@ export const ColetaPage: React.FC<ColetaPageProps> = ({ onNavigate }) => {
                 <span className="text-white">Coleta domiciliar</span>
               </nav>
 
-              <span className="mt-6 block text-[14px] font-semibold text-[#7CE0FF]">
-                Coleta domiciliar
-              </span>
-              <h1 className="mt-2 font-display text-[36px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[48px] lg:text-[52px]">
+              <h1 className="mt-5 font-display text-[36px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[48px] lg:text-[52px]">
                 A gente vai até você.
               </h1>
               <p className="mt-4 max-w-[600px] text-[17px] leading-[1.6] text-white/90 sm:text-[18px]">
@@ -172,10 +169,7 @@ export const ColetaPage: React.FC<ColetaPageProps> = ({ onNavigate }) => {
         <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             <ParallaxReveal direction="up" className="lg:col-span-5">
-              <span className="block text-[14px] font-semibold text-[#0B74B8]">
-                Orçamento
-              </span>
-              <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.15] text-[#174B94] sm:text-[40px]">
+              <h2 className="font-display text-[32px] font-bold leading-[1.15] text-[#174B94] sm:text-[40px]">
                 Solicite a sua coleta domiciliar
               </h2>
               <p className="mt-4 text-[16.5px] leading-[1.65] text-[#2B4C7E]">
@@ -244,7 +238,7 @@ export const ColetaPage: React.FC<ColetaPageProps> = ({ onNavigate }) => {
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                         placeholder="Nome completo do paciente"
-                        className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-white px-4 py-2.5 text-[15px] text-[#081536] focus:border-[#2BB0ED] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-white px-4 py-2.5 text-[16px] text-[#081536] focus:border-[#2BB0ED] focus:outline-none sm:text-[15px]"
                       />
                     </div>
 
@@ -260,7 +254,7 @@ export const ColetaPage: React.FC<ColetaPageProps> = ({ onNavigate }) => {
                           value={form.phone}
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
                           placeholder="(21) 99999-9999"
-                          className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-white px-4 py-2.5 text-[15px] text-[#081536] focus:border-[#2BB0ED] focus:outline-none"
+                          className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-white px-4 py-2.5 text-[16px] text-[#081536] focus:border-[#2BB0ED] focus:outline-none sm:text-[15px]"
                         />
                       </div>
 
@@ -275,7 +269,7 @@ export const ColetaPage: React.FC<ColetaPageProps> = ({ onNavigate }) => {
                           value={form.email}
                           onChange={(e) => setForm({ ...form, email: e.target.value })}
                           placeholder="seu@email.com"
-                          className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-white px-4 py-2.5 text-[15px] text-[#081536] focus:border-[#2BB0ED] focus:outline-none"
+                          className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-white px-4 py-2.5 text-[16px] text-[#081536] focus:border-[#2BB0ED] focus:outline-none sm:text-[15px]"
                         />
                       </div>
                     </div>
@@ -291,7 +285,7 @@ export const ColetaPage: React.FC<ColetaPageProps> = ({ onNavigate }) => {
                         value={form.address}
                         onChange={(e) => setForm({ ...form, address: e.target.value })}
                         placeholder="Rua, número, bairro e cidade"
-                        className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-white px-4 py-2.5 text-[15px] text-[#081536] focus:border-[#2BB0ED] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-white px-4 py-2.5 text-[16px] text-[#081536] focus:border-[#2BB0ED] focus:outline-none sm:text-[15px]"
                       />
                     </div>
 
@@ -305,7 +299,7 @@ export const ColetaPage: React.FC<ColetaPageProps> = ({ onNavigate }) => {
                         value={form.notes}
                         onChange={(e) => setForm({ ...form, notes: e.target.value })}
                         placeholder="Informe os exames do pedido médico ou melhor horário..."
-                        className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-white px-4 py-2.5 text-[15px] text-[#081536] focus:border-[#2BB0ED] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-white px-4 py-2.5 text-[16px] text-[#081536] focus:border-[#2BB0ED] focus:outline-none sm:text-[15px]"
                       />
                     </div>
 

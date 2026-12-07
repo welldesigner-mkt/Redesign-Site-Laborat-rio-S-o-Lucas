@@ -35,10 +35,7 @@ export const ConveniosPage: React.FC<ConveniosPageProps> = ({ onNavigate }) => {
               <span className="text-white">Convênios</span>
             </nav>
 
-            <span className="mt-6 block text-[14px] font-semibold text-[#7CE0FF]">
-              Planos de saúde
-            </span>
-            <h1 className="mt-2 font-display text-[36px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[48px] lg:text-[52px]">
+            <h1 className="mt-5 font-display text-[36px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[48px] lg:text-[52px]">
               Convênios atendidos
             </h1>
             <p className="mt-4 max-w-[640px] text-[17px] leading-[1.6] text-white/90 sm:text-[18px]">
@@ -53,10 +50,7 @@ export const ConveniosPage: React.FC<ConveniosPageProps> = ({ onNavigate }) => {
         <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-[720px]">
-              <span className="block text-[14px] font-semibold text-[#0B74B8]">
-                Lista completa
-              </span>
-              <h2 className="mt-2 font-display text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[40px]">
+              <h2 className="font-display text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[40px]">
                 Quinze convênios nas duas unidades
               </h2>
               <p className="mt-3 text-[16px] leading-[1.65] text-[#2B4C7E]">
@@ -80,7 +74,7 @@ export const ConveniosPage: React.FC<ConveniosPageProps> = ({ onNavigate }) => {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Filtrar convênio..."
-                  className="w-full rounded-xl border border-[#D4E3F5] bg-[#F6FAFF] py-2.5 pl-10 pr-4 text-[14px] text-[#081536] placeholder-[#6482AD] focus:border-[#2BB0ED] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#D4E3F5] bg-[#F6FAFF] py-2.5 pl-10 pr-4 text-[16px] text-[#081536] placeholder-[#6482AD] focus:border-[#2BB0ED] focus:bg-white focus:outline-none sm:text-[14px]"
                 />
               </div>
             </div>

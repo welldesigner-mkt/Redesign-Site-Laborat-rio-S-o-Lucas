@@ -1,11 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  EXAMS_CATALOG,
   HOME_UNIT_CARDS,
   INSURANCES,
+  NAV_ITEMS,
   buildHomeCollectionWhatsAppUrl,
-  filterExams,
   filterInsurances,
   filterManualExams,
   parseRouteFromPath,
@@ -15,6 +14,8 @@ import {
 import { EXAMS_MANUAL, EXAM_LETTERS } from './examsManual';
 
 test('parseRouteFromPath resolves clean and .html paths accurately', () => {
+  assert.equal(NAV_ITEMS.length, 6);
+  assert.ok(!NAV_ITEMS.some((item) => item.id === 'dicas' || item.label.toLowerCase() === 'dicas'));
   assert.equal(parseRouteFromPath('/'), 'home');
   assert.equal(parseRouteFromPath('/sobre'), 'sobre');
   assert.equal(parseRouteFromPath('/sobre.html'), 'sobre');
@@ -24,16 +25,6 @@ test('parseRouteFromPath resolves clean and .html paths accurately', () => {
   assert.equal(parseRouteFromPath('/convenios'), 'convenios');
   assert.equal(parseRouteFromPath('/resultados'), 'resultados');
   assert.equal(parseRouteFromPath('/desconhecida'), 'home');
-});
-
-test('filterExams filters by query and category accurately', () => {
-  const byQuery = filterExams(EXAMS_CATALOG, 'hemograma');
-  assert.equal(byQuery.length, 1);
-  assert.equal(byQuery[0].id, 'hemograma');
-
-  const byCategory = filterExams(EXAMS_CATALOG, '', 'Hormonal');
-  assert.equal(byCategory.length, 1);
-  assert.equal(byCategory[0].id, 'tsh');
 });
 
 test('filterInsurances finds partners regardless of case', () => {

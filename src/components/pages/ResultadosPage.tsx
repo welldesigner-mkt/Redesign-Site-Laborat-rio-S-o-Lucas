@@ -31,10 +31,7 @@ export const ResultadosPage: React.FC<ResultadosPageProps> = ({ onNavigate }) =>
               <span className="text-white">Resultados</span>
             </nav>
 
-            <span className="mt-6 block text-[14px] font-semibold text-[#7CE0FF]">
-              Laudos on-line
-            </span>
-            <h1 className="mt-2 font-display text-[36px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[48px] lg:text-[52px]">
+            <h1 className="mt-5 font-display text-[36px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[48px] lg:text-[52px]">
               Resultados de exame
             </h1>
             <p className="mt-4 max-w-[600px] text-[17px] leading-[1.6] text-white/90 sm:text-[18px]">
@@ -62,10 +59,7 @@ export const ResultadosPage: React.FC<ResultadosPageProps> = ({ onNavigate }) =>
       <section className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           <ParallaxReveal direction="up" className="mx-auto max-w-[700px] text-center">
-            <span className="block text-[14px] font-semibold text-[#0B74B8]">
-              Atenção
-            </span>
-            <h2 className="mt-2 font-display text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[40px] text-balance">
+            <h2 className="font-display text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[40px] text-balance">
               Verifique a data de realização do seu exame
             </h2>
             <p className="mt-3 text-[16px] leading-[1.65] text-[#2B4C7E]">
@@ -78,10 +72,7 @@ export const ResultadosPage: React.FC<ResultadosPageProps> = ({ onNavigate }) =>
             <ParallaxReveal direction="up">
               <article className="flex h-full flex-col justify-between rounded-[24px] border border-[#D4E3F5] bg-[#F6FAFF] p-8">
                 <div>
-                  <span className="block text-[13.5px] font-semibold text-[#0B74B8]">
-                    A partir de 13/03/2025
-                  </span>
-                  <h3 className="mt-2 font-display text-[26px] font-bold text-[#174B94]">
+                  <h3 className="font-display text-[26px] font-bold text-[#174B94]">
                     Portal de resultados
                   </h3>
                   <p className="mt-3 text-[16px] leading-[1.65] text-[#2B4C7E]">
@@ -107,10 +98,7 @@ export const ResultadosPage: React.FC<ResultadosPageProps> = ({ onNavigate }) =>
             <ParallaxReveal direction="up" delay={0.06}>
               <article className="flex h-full flex-col justify-between rounded-[24px] border border-[#E2ECF7] bg-white p-8">
                 <div>
-                  <span className="block text-[13.5px] font-semibold text-[#54719E]">
-                    Entre 22/02 e 12/03/2025
-                  </span>
-                  <h3 className="mt-2 font-display text-[26px] font-bold text-[#174B94]">
+                  <h3 className="font-display text-[26px] font-bold text-[#174B94]">
                     Portal anterior
                   </h3>
                   <p className="mt-3 text-[16px] leading-[1.65] text-[#2B4C7E]">

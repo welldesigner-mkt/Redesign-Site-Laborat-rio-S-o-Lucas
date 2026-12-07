@@ -30,10 +30,7 @@ export const UnidadesPage: React.FC<UnidadesPageProps> = ({ onNavigate }) => {
               <span className="text-white">Unidades</span>
             </nav>
 
-            <span className="mt-6 block text-[14px] font-semibold text-[#7CE0FF]">
-              Onde estamos
-            </span>
-            <h1 className="mt-2 font-display text-[36px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[48px] lg:text-[52px]">
+            <h1 className="mt-5 font-display text-[36px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[48px] lg:text-[52px]">
               Nossas unidades
             </h1>
             <p className="mt-4 max-w-[660px] text-[17px] leading-[1.6] text-white/90 sm:text-[18px]">

@@ -8,10 +8,7 @@ export const InsurancesSection: React.FC = () => {
       <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
         <ParallaxReveal direction="up">
           <div className="max-w-[740px]">
-            <span className="block text-[14px] font-semibold text-[#0B74B8]">
-              Convênios
-            </span>
-            <h2 className="mt-2 font-display text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[40px] text-balance">
+            <h2 className="font-display text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[40px] text-balance">
               Conheça os convênios aceitos nas unidades do Laboratório São Lucas.
             </h2>
           </div>

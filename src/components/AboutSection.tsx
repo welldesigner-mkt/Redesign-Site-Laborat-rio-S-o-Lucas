@@ -48,10 +48,7 @@ export const AboutSection: React.FC = () => {
 
           {/* Right Column: Institutional Story */}
           <ParallaxReveal direction="up" className="lg:col-span-7">
-            <span className="block text-[14px] font-semibold text-[#0B74B8]">
-              Sobre nós
-            </span>
-            <h2 className="mt-2.5 font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[42px] text-balance">
+            <h2 className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[42px] text-balance">
               Um pouco da nossa história
             </h2>
 

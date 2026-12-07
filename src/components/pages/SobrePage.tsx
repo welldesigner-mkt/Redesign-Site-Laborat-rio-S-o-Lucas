@@ -33,10 +33,7 @@ export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
               <span className="text-white">Sobre nós</span>
             </nav>
 
-            <span className="mt-6 block text-[14px] font-semibold text-[#7CE0FF]">
-              Sobre nós
-            </span>
-            <h1 className="mt-2 max-w-[780px] font-display text-[36px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[48px] lg:text-[52px] text-balance">
+            <h1 className="mt-5 max-w-[780px] font-display text-[36px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[48px] lg:text-[52px] text-balance">
               Desde 1980, referência em medicina diagnóstica
             </h1>
             <p className="mt-4 max-w-[680px] text-[17px] leading-[1.6] text-white/90 sm:text-[18px]">
@@ -52,10 +49,7 @@ export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
         <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <ParallaxReveal direction="up" className="lg:col-span-7">
-              <span className="block text-[14px] font-semibold text-[#0B74B8]">
-                Nossa história
-              </span>
-              <h2 className="mt-3 font-display text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[40px]">
+              <h2 className="font-display text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[40px]">
                 Uma trajetória construída na mesma cidade.
               </h2>
               <p className="mt-6 text-[17px] leading-[1.7] text-[#1E3A6D]">
@@ -99,11 +93,8 @@ export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-12">
             <ParallaxReveal direction="up">
               <article className="h-full rounded-[24px] border border-[#E2ECF7] bg-white p-8">
-                <span className="block text-[14px] font-semibold text-[#0B74B8]">
+                <h2 className="font-display text-[26px] font-bold leading-[1.2] text-[#174B94] sm:text-[30px]">
                   Nossa missão
-                </span>
-                <h2 className="mt-2 font-display text-[26px] font-bold leading-[1.2] text-[#174B94] sm:text-[30px]">
-                  Superar as expectativas de quem confia na gente.
                 </h2>
                 <p className="mt-4 text-[16px] leading-[1.65] text-[#2B4C7E]">
                   Superar as expectativas de nossos clientes, em um processo contínuo de melhoria e
@@ -114,15 +105,12 @@ export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
 
             <ParallaxReveal direction="up" delay={0.06}>
               <article className="h-full rounded-[24px] border border-[#E2ECF7] bg-white p-8">
-                <span className="block text-[14px] font-semibold text-[#0B74B8]">
+                <h2 className="font-display text-[26px] font-bold leading-[1.2] text-[#174B94] sm:text-[30px]">
                   Nossa visão
-                </span>
-                <h2 className="mt-2 font-display text-[26px] font-bold leading-[1.2] text-[#174B94] sm:text-[30px]">
-                  Ser referência em medicina diagnóstica.
                 </h2>
                 <p className="mt-4 text-[16px] leading-[1.65] text-[#2B4C7E]">
-                  E motivo de orgulho para nossos colaboradores, contribuindo para uma melhor
-                  qualidade de vida das pessoas.
+                  Ser referência em medicina diagnóstica e motivo de orgulho para nossos
+                  colaboradores, contribuindo para uma melhor qualidade de vida das pessoas.
                 </p>
               </article>
             </ParallaxReveal>
@@ -134,11 +122,8 @@ export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
       <section className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           <ParallaxReveal direction="up" className="text-center">
-            <span className="block text-[14px] font-semibold text-[#0B74B8]">
+            <h2 className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[40px]">
               Nossos valores
-            </span>
-            <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[40px]">
-              O que nos guia todos os dias
             </h2>
           </ParallaxReveal>
 
@@ -162,14 +147,11 @@ export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
         <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <ParallaxReveal direction="up" className="lg:col-span-7">
-              <span className="block text-[14px] font-semibold text-[#0B74B8]">
-                Técnica responsável
-              </span>
-              <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.15] text-[#174B94] sm:text-[40px]">
+              <h2 className="font-display text-[32px] font-bold leading-[1.15] text-[#174B94] sm:text-[40px]">
                 Viviane Pires Maciel
               </h2>
-              <p className="mt-2 text-[16px] font-bold text-[#2BB0ED] tabular-nums">
-                CRBio02: 32.743/02
+              <p className="mt-2 text-[16px] font-semibold text-[#355380] tabular-nums">
+                Técnica responsável · CRBio02: 32.743/02
               </p>
 
               <ul className="mt-6 space-y-4">

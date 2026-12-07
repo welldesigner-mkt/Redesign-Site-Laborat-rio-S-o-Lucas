@@ -1,16 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Clock, MapPin, Phone, Search, X } from 'lucide-react';
+import { CheckCircle2, Clock, MapPin, Phone, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import {
-  EXAMS_CATALOG,
-  ExamItem,
-  HEALTH_TIPS,
   LabUnit,
   ModalKind,
   PageRoute,
   WHATSAPP_DEFAULT_URL,
-  filterExams,
   validateContactForm,
 } from '../data/saoLucasData';
 
@@ -23,8 +19,6 @@ interface InteractiveModalProps {
 }
 
 const MODAL_TITLES: Record<ModalKind, string> = {
-  exames: 'Guia de Exames e Preparo',
-  dicas: 'Dicas de Saúde e Orientações',
   contato: 'Atendimento e Agendamento',
   unidade: 'Detalhes da Unidade',
 };
@@ -36,28 +30,28 @@ export const InteractiveModal: React.FC<InteractiveModalProps> = ({
   onSwitchModal,
   onNavigate,
 }) => {
-  const [examQuery, setExamQuery] = useState('');
-  const [examCategory, setExamCategory] = useState<'Todos' | ExamItem['category']>('Todos');
-
   const [contactForm, setContactForm] = useState({ name: '', contact: '', message: '' });
   const [contactError, setContactError] = useState<string | null>(null);
   const [contactSent, setContactSent] = useState(false);
 
   useEffect(() => {
     if (!activeModal) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [activeModal, onClose]);
 
   useEffect(() => {
     setContactError(null);
     setContactSent(false);
   }, [activeModal]);
-
-  const filteredExams = filterExams(EXAMS_CATALOG, examQuery, examCategory);
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -90,19 +84,14 @@ export const InteractiveModal: React.FC<InteractiveModalProps> = ({
             exit={{ opacity: 0, y: 14, scale: 0.97 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[88vh] w-full max-w-[660px] overflow-y-auto rounded-[24px] border border-[#E2ECF7] bg-white p-6 shadow-2xl sm:p-8"
+            className="max-h-[88vh] w-full max-w-[660px] overflow-y-auto overscroll-contain rounded-[24px] border border-[#E2ECF7] bg-white p-6 shadow-2xl sm:p-8"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#E8F0FA] pb-4">
-              <div>
-                <span className="text-[13px] font-semibold text-[#0B74B8]">
-                  Laboratório São Lucas
-                </span>
-                <h2 id="modal-title" className="mt-0.5 font-display text-[24px] font-bold text-[#174B94]">
-                  {activeModal === 'unidade' && selectedUnit
-                    ? `Unidade ${selectedUnit.name}`
-                    : MODAL_TITLES[activeModal]}
-                </h2>
-              </div>
+            <div className="flex items-center justify-between gap-4 border-b border-[#E8F0FA] pb-4">
+              <h2 id="modal-title" className="font-display text-[24px] font-bold text-[#174B94]">
+                {activeModal === 'unidade' && selectedUnit
+                  ? `Unidade ${selectedUnit.name}`
+                  : MODAL_TITLES[activeModal]}
+              </h2>
               <button
                 type="button"
                 onClick={onClose}
@@ -112,90 +101,6 @@ export const InteractiveModal: React.FC<InteractiveModalProps> = ({
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-
-            {activeModal === 'exames' && (
-              <div className="mt-5 space-y-4">
-                <div className="flex flex-col gap-3 sm:flex-row">
-                  <div className="relative flex-1">
-                    <Search
-                      className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4D6A96]"
-                      aria-hidden="true"
-                    />
-                    <input
-                      type="search"
-                      value={examQuery}
-                      onChange={(e) => setExamQuery(e.target.value)}
-                      placeholder="Buscar exame (ex: hemograma, glicemia, TSH)..."
-                      aria-label="Buscar exame"
-                      className="w-full rounded-xl border border-[#D4E3F5] bg-[#F8FBFF] py-2.5 pl-10 pr-4 text-[16px] text-[#081536] focus:border-[#2BB0ED] focus:bg-white focus:outline-none sm:text-[14px]"
-                    />
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {(['Todos', 'Rotina', 'Hormonal', 'Cardiologia', 'Preventivo'] as const).map(
-                      (cat) => (
-                        <button
-                          key={cat}
-                          type="button"
-                          onClick={() => setExamCategory(cat)}
-                          className={`cursor-pointer rounded-lg px-3 py-2 text-[13px] font-semibold transition-colors ${
-                            examCategory === cat
-                              ? 'bg-[#174B94] text-white'
-                              : 'bg-[#EEF5FD] text-[#2B4C7E] hover:bg-[#DFECFB]'
-                          }`}
-                        >
-                          {cat}
-                        </button>
-                      ),
-                    )}
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  {filteredExams.length === 0 ? (
-                    <p className="rounded-xl bg-[#F8FBFF] p-4 text-[14px] text-[#355380]">
-                      Nenhum exame encontrado para "{examQuery}".
-                    </p>
-                  ) : (
-                    filteredExams.map((exam) => (
-                      <article
-                        key={exam.id}
-                        className="rounded-2xl border border-[#E2ECF7] bg-[#F8FBFF] p-4"
-                      >
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <h3 className="font-display text-[17px] font-bold text-[#0F244D]">
-                            {exam.name}
-                          </h3>
-                          <span className="text-[13px] font-semibold text-[#2BB0ED]">
-                            {exam.category} · Entrega: {exam.turnaround}
-                          </span>
-                        </div>
-                        <p className="mt-1.5 text-[14px] font-medium text-[#174B94]">
-                          {exam.fasting}
-                        </p>
-                        <p className="mt-1 text-[13.5px] text-[#47648E]">{exam.prepTip}</p>
-                      </article>
-                    ))
-                  )}
-                </div>
-              </div>
-            )}
-
-            {activeModal === 'dicas' && (
-              <div className="mt-5 space-y-4">
-                {HEALTH_TIPS.map((tip) => (
-                  <article
-                    key={tip.id}
-                    className="rounded-2xl border border-[#E2ECF7] bg-[#F8FBFF] p-5"
-                  >
-                    <h3 className="font-display text-[18px] font-bold text-[#174B94]">
-                      {tip.title}
-                    </h3>
-                    <p className="mt-1 text-[14px] font-semibold text-[#2B4C7E]">{tip.summary}</p>
-                    <p className="mt-2 text-[14.5px] leading-[1.6] text-[#47648E]">{tip.guidance}</p>
-                  </article>
-                ))}
-              </div>
-            )}
 
             {activeModal === 'contato' && (
               <div className="mt-5 space-y-5">
@@ -234,7 +139,7 @@ export const InteractiveModal: React.FC<InteractiveModalProps> = ({
                           value={contactForm.name}
                           onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
                           placeholder="Nome completo"
-                          className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-[#F8FBFF] px-4 py-2.5 text-[15px] text-[#081536] focus:border-[#2BB0ED] focus:bg-white focus:outline-none"
+                          className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-[#F8FBFF] px-4 py-2.5 text-[16px] text-[#081536] focus:border-[#2BB0ED] focus:bg-white focus:outline-none sm:text-[15px]"
                         />
                       </div>
                       <div>
@@ -249,7 +154,7 @@ export const InteractiveModal: React.FC<InteractiveModalProps> = ({
                             setContactForm({ ...contactForm, contact: e.target.value })
                           }
                           placeholder="(21) 98921-0646"
-                          className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-[#F8FBFF] px-4 py-2.5 text-[15px] text-[#081536] focus:border-[#2BB0ED] focus:bg-white focus:outline-none"
+                          className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-[#F8FBFF] px-4 py-2.5 text-[16px] text-[#081536] focus:border-[#2BB0ED] focus:bg-white focus:outline-none sm:text-[15px]"
                         />
                       </div>
                     </div>
@@ -265,7 +170,7 @@ export const InteractiveModal: React.FC<InteractiveModalProps> = ({
                           setContactForm({ ...contactForm, message: e.target.value })
                         }
                         placeholder="Agendamento de exames, orçamento particular, convênios..."
-                        className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-[#F8FBFF] px-4 py-2.5 text-[15px] text-[#081536] focus:border-[#2BB0ED] focus:bg-white focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-[#F8FBFF] px-4 py-2.5 text-[16px] text-[#081536] focus:border-[#2BB0ED] focus:bg-white focus:outline-none sm:text-[15px]"
                       />
                     </div>
                     {contactError && (

@@ -46,10 +46,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate, on
       <div className="rounded-t-[32px] bg-[#081130] pt-16 pb-36 lg:rounded-t-[40px] lg:pt-20 lg:pb-44">
         <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           <ParallaxReveal direction="up">
-            <span className="block text-[14px] font-semibold text-[#7CE0FF]">
-              Navegue
-            </span>
-            <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[42px] text-balance">
+            <h2 className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[42px] text-balance">
               Veja como podemos ajudar
             </h2>
           </ParallaxReveal>

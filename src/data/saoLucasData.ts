@@ -7,7 +7,7 @@ export type PageRoute =
   | 'convenios'
   | 'resultados';
 
-export type ModalKind = 'exames' | 'dicas' | 'contato' | 'unidade';
+export type ModalKind = 'contato' | 'unidade';
 
 export interface NavItem {
   id: string;
@@ -41,7 +41,6 @@ export interface LabUnit {
   imageSrc?: string;
   imageAlt: string;
   address: string;
-  neighborhood: string;
   hoursWeek: string;
   hoursSat: string;
   phone: string;
@@ -52,28 +51,10 @@ export interface LabUnit {
 export interface GoogleReview {
   id: string;
   author: string;
-  initials: string;
-  avatarBg: string;
   avatarSrc: string;
   relativeDate: string;
   rating: number;
   text: string;
-}
-
-export interface ExamItem {
-  id: string;
-  name: string;
-  category: 'Rotina' | 'Hormonal' | 'Cardiologia' | 'Preventivo';
-  fasting: string;
-  turnaround: string;
-  prepTip: string;
-}
-
-export interface HealthTip {
-  id: string;
-  title: string;
-  summary: string;
-  guidance: string;
 }
 
 export interface CompanyValue {
@@ -134,7 +115,6 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'sobre', label: 'Sobre nós', action: { type: 'route', route: 'sobre' } },
   { id: 'unidades', label: 'Unidades', action: { type: 'route', route: 'unidades' } },
   { id: 'exames', label: 'Exames', action: { type: 'route', route: 'exames' } },
-  { id: 'dicas', label: 'Dicas', action: { type: 'modal', modal: 'dicas' } },
   {
     id: 'coleta',
     label: 'Coleta Domiciliar',
@@ -287,7 +267,6 @@ export const OFFICIAL_UNITS: LabUnit[] = [
     imageSrc: '/src/assets/sao-lucas/unidades/matriz.jpg',
     imageAlt: 'Fachada e estacionamento da unidade Matriz do Laboratório São Lucas',
     address: 'Teresópolis – RJ',
-    neighborhood: 'Centro / Reta',
     hoursWeek: 'Segunda a sexta: 07h às 15h30',
     hoursSat: 'Sábado: atendimento na unidade Várzea Shopping',
     phone: '(21) 2742-5684',
@@ -301,7 +280,6 @@ export const OFFICIAL_UNITS: LabUnit[] = [
     imageSrc: '/src/assets/sao-lucas/unidades/shopping.jpg',
     imageAlt: 'Recepção da unidade do Laboratório São Lucas no Várzea Shopping',
     address: 'Teresópolis – RJ',
-    neighborhood: 'Várzea Shopping',
     hoursWeek: 'Segunda a sexta: 07h às 15h30',
     hoursSat: 'Sábado: 07h às 10h20',
     phone: '(21) 2742-5684',
@@ -349,8 +327,6 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
   {
     id: 'luciana',
     author: 'Luciana Szaz',
-    initials: 'LS',
-    avatarBg: '#27357C',
     avatarSrc: '/src/assets/sao-lucas/reviews/luciana.jpg',
     relativeDate: 'um mês atrás',
     rating: 5,
@@ -359,8 +335,6 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
   {
     id: 'thais',
     author: 'Thais Lima',
-    initials: 'TL',
-    avatarBg: '#174B94',
     avatarSrc: '/src/assets/sao-lucas/reviews/thais.jpg',
     relativeDate: 'dois meses atrás',
     rating: 5,
@@ -369,107 +343,12 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
   {
     id: 'jackeline',
     author: 'Jackeline Fé',
-    initials: 'JF',
-    avatarBg: '#2BB0ED',
     avatarSrc: '/src/assets/sao-lucas/reviews/jackeline.jpg',
     relativeDate: 'três meses atrás',
     rating: 5,
     text: 'Atendimento super rápido, local limpo e organizado, os atendentes super educados e atenciosos tanto pelo SUS quanto particular',
   },
 ];
-
-export const EXAMS_CATALOG: ExamItem[] = [
-  {
-    id: 'hemograma',
-    name: 'Hemograma Completo',
-    category: 'Rotina',
-    fasting: 'Jejum não obrigatório',
-    turnaround: 'Mesmo dia',
-    prepTip: 'Evite exercícios físicos intensos 24 horas antes da coleta.',
-  },
-  {
-    id: 'glicemia',
-    name: 'Glicemia em Jejum',
-    category: 'Rotina',
-    fasting: 'Jejum de 8 a 12 horas',
-    turnaround: 'Mesmo dia',
-    prepTip: 'Água pode ser ingerida moderadamente durante o jejum.',
-  },
-  {
-    id: 'lipidograma',
-    name: 'Colesterol Total e Frações (Lipidograma)',
-    category: 'Cardiologia',
-    fasting: 'Jejum de 8 a 12 horas (conforme pedido médico)',
-    turnaround: 'Mesmo dia',
-    prepTip: 'Evite bebidas alcoólicas nas 72 horas que antecedem o exame.',
-  },
-  {
-    id: 'tsh',
-    name: 'TSH e T4 Livre (Tireoide)',
-    category: 'Hormonal',
-    fasting: 'Jejum de 4 horas recomendado',
-    turnaround: '1 dia útil',
-    prepTip: 'Informe medicamentos hormonais em uso contínuo no momento da ficha.',
-  },
-  {
-    id: 'vitamina-d',
-    name: 'Vitamina D (25-Hidroxi)',
-    category: 'Preventivo',
-    fasting: 'Jejum de 4 horas',
-    turnaround: '2 dias úteis',
-    prepTip: 'Coleta rápida em todas as unidades e na coleta domiciliar.',
-  },
-  {
-    id: 'eas',
-    name: 'Urina Tipo I (EAS) e Urocultura',
-    category: 'Rotina',
-    fasting: 'Sem necessidade de jejum',
-    turnaround: '1 a 3 dias úteis',
-    prepTip: 'Preferencialmente primeira urina da manhã em frasco estéril fornecido pelo laboratório.',
-  },
-];
-
-export const HEALTH_TIPS: HealthTip[] = [
-  {
-    id: 'jejum',
-    title: 'Como funciona o jejum para exames?',
-    summary: 'Nem todo exame exige 12 horas sem comer — água pura é permitida.',
-    guidance:
-      'Para glicemia e perfil lipídico, o jejum padrão varia de 8 a 12 horas. Beba água normalmente para manter a hidratação e facilitar a punção venosa.',
-  },
-  {
-    id: 'medicamentos',
-    title: 'Posso tomar meus remédios de uso contínuo?',
-    summary: 'Não suspenda medicações sem orientação do seu médico.',
-    guidance:
-      'Informe à nossa equipe na recepção todos os medicamentos e suplementos utilizados nas últimas 48 horas para correta interpretação do laudo.',
-  },
-  {
-    id: 'coleta-casa',
-    title: 'Quando optar pela Coleta Domiciliar?',
-    summary: 'Conforto e segurança para idosos, gestantes, crianças e rotinas corridas.',
-    guidance:
-      'Nossa equipe vai até sua residência em Teresópolis e região com o mesmo rigor técnico das unidades.',
-  },
-];
-
-export function filterExams(
-  exams: ExamItem[],
-  query: string,
-  category: 'Todos' | ExamItem['category'] = 'Todos',
-): ExamItem[] {
-  const normalized = query.trim().toLowerCase();
-  return exams.filter((exam) => {
-    const matchesCategory = category === 'Todos' || exam.category === category;
-    if (!matchesCategory) return false;
-    if (!normalized) return true;
-    return (
-      exam.name.toLowerCase().includes(normalized) ||
-      exam.category.toLowerCase().includes(normalized) ||
-      exam.prepTip.toLowerCase().includes(normalized)
-    );
-  });
-}
 
 export interface SearchableManualExam {
   name: string;

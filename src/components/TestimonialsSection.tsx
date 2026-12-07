@@ -29,10 +29,7 @@ export const TestimonialsSection: React.FC = () => {
     <section id="depoimentos" className="overflow-x-clip bg-white py-20 lg:py-24">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
         <ParallaxReveal direction="up">
-          <span className="block text-[14px] font-semibold text-[#0B74B8]">
-            Depoimentos
-          </span>
-          <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[42px] text-balance">
+          <h2 className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[42px] text-balance">
             O que falam sobre nós
           </h2>
         </ParallaxReveal>

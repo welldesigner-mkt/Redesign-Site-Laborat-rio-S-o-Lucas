@@ -12,10 +12,7 @@ export const UnitsSection: React.FC<UnitsSectionProps> = ({ onSelectUnit }) => {
     <section id="unidades" className="overflow-x-clip bg-white px-4 py-6 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-[1440px] rounded-[28px] bg-[#1C2A6C] px-6 py-12 sm:px-10 lg:rounded-[38px] lg:px-14 lg:py-16">
         <ParallaxReveal direction="up">
-          <span className="block text-[14px] font-semibold text-[#7CE0FF]">
-            Unidades
-          </span>
-          <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[42px] text-balance">
+          <h2 className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[42px] text-balance">
             Conheça nossas unidades
           </h2>
         </ParallaxReveal>
