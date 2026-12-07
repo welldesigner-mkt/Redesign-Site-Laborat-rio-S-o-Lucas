@@ -118,7 +118,7 @@ Comparativo direto lado a lado entre a versão anterior publicada em produção 
 - **Tipografia única (`Manrope`):** aplicada globalmente em `--font-sans` e `--font-display` via `@theme` no `src/index.css`, mantendo legibilidade em títulos e formulários (`≥ 16px` em inputs móveis para evitar zoom automático no iOS).
 - **Composição vetorial em HTML/CSS:** o recorte da fotografia institucional com o bloco **+40 anos de experiência** na Home usa `<clipPath>` SVG vetorial e HTML semântico para nitidez em qualquer resolução.
 - **Motion UI acessível:** transições em `cubic-bezier(0.16, 1, 0.3, 1)` inspiradas no padrão NuvemUP e encapsuladas em `<MotionConfig reducedMotion="user">`.
-- **Arquitetura enxuta e manutenção:** remoção de código legado sem uso, componentes modulares sem duplicação, bloqueio de rolagem em fundo de modais e fechamento acessível via `Esc`.
+- **Arquitetura enxuta e manutenção:** TypeScript em modo `strict`, remoção de código legado sem uso, foco restaurado com fundo `inert` e bloqueio de rolagem nos modais (`Esc` para fechar), além de rewrites SPA para deploy estático.
 
 ---
 
@@ -137,6 +137,8 @@ Comparativo direto lado a lado entre a versão anterior publicada em produção 
 laboratorio-sao-lucas/
 ├── .github/
 │   └── assets/                        # Banner desktop/mobile, comparativo Antes vs Depois e GIFs
+├── public/
+│   └── _redirects                     # Fallback SPA para Netlify / Cloudflare Pages
 ├── src/
 │   ├── assets/sao-lucas/              # Logos oficiais, fotos da equipe/unidades e 15 convênios
 │   ├── components/
@@ -158,13 +160,17 @@ laboratorio-sao-lucas/
 │   │   ├── examsManual.ts             # 370 exames laboratoriais migrados de saolucas.net/site/exames/
 │   │   ├── saoLucasData.ts            # Rotas, unidades, convênios, avaliações e validações puras
 │   │   └── saoLucasData.test.ts       # Testes unitários (node:test)
+│   ├── hooks/
+│   │   └── useDialogA11y.ts           # Bloqueio de rolagem, inert, Esc e restauração de foco
 │   ├── App.tsx                        # Orquestração de rotas, lazy-loading de /exames e modais
 │   └── index.css                      # Tokens Tailwind v4, Manrope e transições
 ├── index.html
 ├── LICENSE
 ├── package.json
 ├── README.md
-└── README.en.md
+├── README.en.md
+├── tsconfig.json
+└── vercel.json                        # Rewrite SPA para deploy na Vercel
 ```
 
 ### Executando Localmente

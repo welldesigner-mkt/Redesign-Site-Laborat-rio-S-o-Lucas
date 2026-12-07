@@ -68,43 +68,45 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-white text-[#173068]">
-        <Navbar
-          activeRoute={activeRoute}
-          onNavigate={navigateTo}
-          onOpenModal={openModal}
-        />
+        <div id="app-shell">
+          <Navbar
+            activeRoute={activeRoute}
+            onNavigate={navigateTo}
+            onOpenModal={openModal}
+          />
 
-        <main>
-          {activeRoute === 'home' && (
-            <>
-              <HeroSection onScheduleClick={() => openModal('contato')} />
-              <AboutSection />
-              <ServicesSection onNavigate={navigateTo} onOpenModal={openModal} />
-              <InsurancesSection />
-              <UnitsSection onSelectUnit={openUnitModal} />
-              <TestimonialsSection />
-            </>
-          )}
-          {activeRoute === 'sobre' && <SobrePage onNavigate={navigateTo} />}
-          {activeRoute === 'unidades' && <UnidadesPage onNavigate={navigateTo} />}
-          {activeRoute === 'exames' && (
-            <Suspense
-              fallback={
-                <div className="flex min-h-[60vh] items-center justify-center pt-28 text-[16px] font-medium text-[#174B94]">
-                  Carregando catálogo de exames...
-                </div>
-              }
-            >
-              <ExamesPage onNavigate={navigateTo} />
-            </Suspense>
-          )}
-          {activeRoute === 'coleta-domiciliar' && <ColetaPage onNavigate={navigateTo} />}
-          {activeRoute === 'convenios' && <ConveniosPage onNavigate={navigateTo} />}
-          {activeRoute === 'resultados' && <ResultadosPage onNavigate={navigateTo} />}
-        </main>
+          <main>
+            {activeRoute === 'home' && (
+              <>
+                <HeroSection onScheduleClick={() => openModal('contato')} />
+                <AboutSection />
+                <ServicesSection onNavigate={navigateTo} onOpenModal={openModal} />
+                <InsurancesSection />
+                <UnitsSection onSelectUnit={openUnitModal} />
+                <TestimonialsSection />
+              </>
+            )}
+            {activeRoute === 'sobre' && <SobrePage onNavigate={navigateTo} />}
+            {activeRoute === 'unidades' && <UnidadesPage onNavigate={navigateTo} />}
+            {activeRoute === 'exames' && (
+              <Suspense
+                fallback={
+                  <div className="flex min-h-[60vh] items-center justify-center pt-28 text-[16px] font-medium text-[#174B94]">
+                    Carregando catálogo de exames...
+                  </div>
+                }
+              >
+                <ExamesPage onNavigate={navigateTo} />
+              </Suspense>
+            )}
+            {activeRoute === 'coleta-domiciliar' && <ColetaPage onNavigate={navigateTo} />}
+            {activeRoute === 'convenios' && <ConveniosPage onNavigate={navigateTo} />}
+            {activeRoute === 'resultados' && <ResultadosPage onNavigate={navigateTo} />}
+          </main>
 
-        <Footer onNavigate={navigateTo} />
-        <FloatingWhatsApp onClick={() => openModal('contato')} />
+          <Footer onNavigate={navigateTo} />
+          <FloatingWhatsApp onClick={() => openModal('contato')} />
+        </div>
 
         <InteractiveModal
           activeModal={activeModal}

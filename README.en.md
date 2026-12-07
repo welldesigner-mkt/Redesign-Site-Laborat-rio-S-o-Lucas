@@ -108,7 +108,7 @@ Side-by-side comparison contrasting the legacy WordPress pages with the Figma-dr
 - **Color tokens:** `#26347A` (Royal Indigo hero & headers), `#081130` (Midnight Navy contrast bands), `#2BB0ED` (Sky Cyan primary CTAs), `#E1F2FE` (Ice Blue service cards), and `#1A9E52` (WhatsApp CTA).
 - **Single cohesive typeface:** **Manrope** mapped via Tailwind CSS v4 `@theme` in `src/index.css`, enforcing `≥ 16px` mobile input typography to prevent unwanted iOS zoom.
 - **Vector HTML/CSS composition:** the `+40 anos de experiência` reception cutout uses SVG `<clipPath>` + semantic HTML/CSS for crisp scaling.
-- **Lean architecture:** modular components without dead code or unused styles, paired with accessible background scroll-lock and `Escape` dismissal across dialogs.
+- **Lean architecture:** TypeScript `strict` mode, modular components without dead code, background `inert` isolation, scroll-lock, focus restoration on `Escape` dismissal, and SPA static host rewrites.
 
 ---
 

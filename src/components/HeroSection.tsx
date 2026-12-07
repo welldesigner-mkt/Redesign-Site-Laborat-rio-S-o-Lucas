@@ -16,7 +16,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onScheduleClick }) => 
     >
       <div className="relative mx-auto flex min-h-[540px] max-w-[1440px] flex-col justify-center lg:min-h-[680px]">
         {/* Right-aligned laboratory team image filling 100% of hero height */}
-        <div className="pointer-events-none relative order-2 mt-6 h-[320px] w-full overflow-hidden sm:h-[380px] lg:absolute lg:inset-y-0 lg:right-0 lg:order-none lg:mt-0 lg:h-full lg:w-[68%]">
+        <div className="pointer-events-none relative order-2 mt-6 h-[320px] w-full overflow-hidden sm:h-[380px] lg:absolute lg:inset-y-0 lg:right-0 lg:order-none lg:mt-0 lg:h-full lg:w-[61%] xl:w-[60%]">
           <img
             src={HERO_IMAGE}
             alt="Equipe do Laboratório São Lucas reunida em frente à unidade"
@@ -24,7 +24,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onScheduleClick }) => 
             height={1276}
             decoding="async"
             referrerPolicy="no-referrer"
-            className="h-full w-full select-none object-cover object-top lg:object-center"
+            className="h-full w-full select-none object-cover object-top lg:origin-[0%_25%] lg:scale-[1.05] lg:object-[12%_24%]"
           />
           {/* Desktop horizontal royal-indigo blend */}
           <div
@@ -32,7 +32,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onScheduleClick }) => 
             className="absolute inset-0 hidden lg:block"
             style={{
               background:
-                'linear-gradient(90deg, #26347A 0%, rgba(38, 52, 122, 0.94) 16%, rgba(38, 52, 122, 0.44) 38%, rgba(38, 52, 122, 0) 64%)',
+                'linear-gradient(90deg, #26347A 0%, rgba(38, 52, 122, 0.94) 14%, rgba(38, 52, 122, 0.4) 34%, rgba(38, 52, 122, 0) 56%)',
             }}
           />
           {/* Subtle top vignette behind navbar for legibility */}

@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowRight,
   ChevronRight,
@@ -10,6 +11,7 @@ import {
 } from 'lucide-react';
 import { EXAMS_MANUAL, EXAM_LETTERS, ManualExamItem } from '../../data/examsManual';
 import { PageRoute, WHATSAPP_DEFAULT_URL, filterManualExams } from '../../data/saoLucasData';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 import { WhatsAppIcon } from '../WhatsAppIcon';
 
 interface ExamesPageProps {
@@ -96,6 +98,7 @@ export const ExamesPage: React.FC<ExamesPageProps> = ({ onNavigate }) => {
   const [query, setQuery] = useState('');
   const [visibleLimit, setVisibleLimit] = useState(PAGE_BATCH_SIZE);
   const [selectedExam, setSelectedExam] = useState<ManualExamItem | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const filteredExams = useMemo(
     () => filterManualExams(EXAMS_MANUAL, query, selectedLetter),
@@ -108,20 +111,9 @@ export const ExamesPage: React.FC<ExamesPageProps> = ({ onNavigate }) => {
   );
 
   const hasMore = !query.trim() && filteredExams.length > visibleLimit;
+  const closeExamModal = useCallback(() => setSelectedExam(null), []);
 
-  useEffect(() => {
-    if (!selectedExam) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedExam(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [selectedExam]);
+  useDialogA11y(selectedExam !== null, closeExamModal, dialogRef);
 
   const handleLetterSelect = (letter: string) => {
     setQuery('');
@@ -206,7 +198,7 @@ export const ExamesPage: React.FC<ExamesPageProps> = ({ onNavigate }) => {
                   key={letter}
                   type="button"
                   onClick={() => handleLetterSelect(letter)}
-                  aria-current={active ? 'true' : undefined}
+                  aria-pressed={active}
                   className={`inline-flex h-10 min-w-[40px] cursor-pointer items-center justify-center rounded-xl px-2.5 text-[14px] font-semibold transition-colors ${
                     active
                       ? 'bg-[#26347A] text-white'
@@ -220,7 +212,7 @@ export const ExamesPage: React.FC<ExamesPageProps> = ({ onNavigate }) => {
             <button
               type="button"
               onClick={() => handleLetterSelect('Todas')}
-              aria-current={!query.trim() && selectedLetter === 'Todas' ? 'true' : undefined}
+              aria-pressed={!query.trim() && selectedLetter === 'Todas'}
               className={`inline-flex h-10 cursor-pointer items-center justify-center rounded-xl px-4 text-[14px] font-semibold transition-colors ${
                 !query.trim() && selectedLetter === 'Todas'
                   ? 'bg-[#26347A] text-white'
@@ -365,112 +357,116 @@ export const ExamesPage: React.FC<ExamesPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* Clean Exam Details Modal */}
-      {selectedExam && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#081130]/70 p-4 backdrop-blur-sm"
-          onClick={() => setSelectedExam(null)}
-        >
+      {/* Exam Details Modal rendered outside #app-shell for proper inert background */}
+      {selectedExam &&
+        createPortal(
           <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="exam-detail-title"
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[88vh] w-full max-w-[720px] overflow-y-auto overscroll-contain rounded-[24px] border border-[#E2ECF7] bg-white p-6 shadow-2xl sm:p-8"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#081130]/70 p-4 backdrop-blur-sm"
+            onClick={closeExamModal}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#E8F0FA] pb-4">
-              <h2 id="exam-detail-title" className="font-display text-[22px] font-bold leading-[1.25] text-[#174B94] sm:text-[26px]">
-                {formatExamDisplayTitle(selectedExam.name)}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setSelectedExam(null)}
-                aria-label="Fechar detalhes do exame"
-                className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#E2ECF7] text-[#355380] transition-colors hover:bg-[#F2F7FF] hover:text-[#174B94]"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
+            <div
+              ref={dialogRef}
+              tabIndex={-1}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="exam-detail-title"
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[88vh] w-full max-w-[720px] overflow-y-auto overscroll-contain rounded-[24px] border border-[#E2ECF7] bg-white p-6 shadow-2xl focus:outline-none sm:p-8"
+            >
+              <div className="flex items-start justify-between gap-4 border-b border-[#E8F0FA] pb-4">
+                <h2 id="exam-detail-title" className="font-display text-[22px] font-bold leading-[1.25] text-[#174B94] sm:text-[26px]">
+                  {formatExamDisplayTitle(selectedExam.name)}
+                </h2>
+                <button
+                  type="button"
+                  onClick={closeExamModal}
+                  aria-label="Fechar detalhes do exame"
+                  className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#E2ECF7] text-[#355380] transition-colors hover:bg-[#F2F7FF] hover:text-[#174B94]"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {selectedExam.material && (
+                  <div className="rounded-xl bg-[#F8FBFF] p-4">
+                    <span className="block text-[13px] font-semibold text-[#47648E]">Material</span>
+                    <p className="mt-1 text-[15px] font-semibold text-[#0F244D]">{selectedExam.material}</p>
+                  </div>
+                )}
+                {selectedExam.resultado && (
+                  <div className="rounded-xl bg-[#F8FBFF] p-4">
+                    <span className="block text-[13px] font-semibold text-[#47648E]">Prazo de resultado</span>
+                    <p className="mt-1 text-[15px] font-semibold text-[#0F244D] tabular-nums">
+                      {selectedExam.resultado}
+                    </p>
+                  </div>
+                )}
+                {selectedExam.sinonimo && (
+                  <div className="rounded-xl bg-[#F8FBFF] p-4">
+                    <span className="block text-[13px] font-semibold text-[#47648E]">Sinônimo</span>
+                    <p className="mt-1 text-[15px] font-semibold text-[#0F244D]">{selectedExam.sinonimo}</p>
+                  </div>
+                )}
+                {selectedExam.metodo && (
+                  <div className="rounded-xl bg-[#F8FBFF] p-4">
+                    <span className="block text-[13px] font-semibold text-[#47648E]">Método</span>
+                    <p className="mt-1 text-[15px] font-semibold text-[#0F244D]">{selectedExam.metodo}</p>
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-6 space-y-5 text-[15px] leading-[1.65] text-[#2B4C7E]">
+                {selectedExam.coleta && (
+                  <div className="rounded-2xl border border-[#D4E3F5] bg-[#F4F9FF] p-5">
+                    <h3 className="font-display text-[16px] font-bold text-[#174B94]">
+                      Orientações de coleta e preparo
+                    </h3>
+                    <p className="mt-1.5 whitespace-pre-line">{selectedExam.coleta}</p>
+                  </div>
+                )}
+
+                {selectedExam.referencia && (
+                  <div>
+                    <h3 className="font-display text-[16px] font-bold text-[#174B94]">
+                      Valores de referência
+                    </h3>
+                    <p className="mt-1.5 whitespace-pre-line tabular-nums">{selectedExam.referencia}</p>
+                  </div>
+                )}
+
+                {selectedExam.interpretacao && (
+                  <div>
+                    <h3 className="font-display text-[16px] font-bold text-[#174B94]">
+                      Interpretação clínica
+                    </h3>
+                    <p className="mt-1.5 whitespace-pre-line">{selectedExam.interpretacao}</p>
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-[#E8F0FA] pt-5">
+                <a
+                  href={WHATSAPP_DEFAULT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#1A9E52] px-5 py-3 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#158444]"
+                >
+                  <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                  <span>Agendar exame pelo WhatsApp</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={closeExamModal}
+                  className="cursor-pointer rounded-xl border border-[#D4E3F5] bg-white px-5 py-3 text-[14.5px] font-semibold text-[#174B94] transition-colors hover:bg-[#F2F7FF]"
+                >
+                  Fechar
+                </button>
+              </div>
             </div>
-
-            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {selectedExam.material && (
-                <div className="rounded-xl bg-[#F8FBFF] p-4">
-                  <span className="block text-[13px] font-semibold text-[#47648E]">Material</span>
-                  <p className="mt-1 text-[15px] font-semibold text-[#0F244D]">{selectedExam.material}</p>
-                </div>
-              )}
-              {selectedExam.resultado && (
-                <div className="rounded-xl bg-[#F8FBFF] p-4">
-                  <span className="block text-[13px] font-semibold text-[#47648E]">Prazo de resultado</span>
-                  <p className="mt-1 text-[15px] font-semibold text-[#0F244D] tabular-nums">
-                    {selectedExam.resultado}
-                  </p>
-                </div>
-              )}
-              {selectedExam.sinonimo && (
-                <div className="rounded-xl bg-[#F8FBFF] p-4">
-                  <span className="block text-[13px] font-semibold text-[#47648E]">Sinônimo</span>
-                  <p className="mt-1 text-[15px] font-semibold text-[#0F244D]">{selectedExam.sinonimo}</p>
-                </div>
-              )}
-              {selectedExam.metodo && (
-                <div className="rounded-xl bg-[#F8FBFF] p-4">
-                  <span className="block text-[13px] font-semibold text-[#47648E]">Método</span>
-                  <p className="mt-1 text-[15px] font-semibold text-[#0F244D]">{selectedExam.metodo}</p>
-                </div>
-              )}
-            </div>
-
-            <div className="mt-6 space-y-5 text-[15px] leading-[1.65] text-[#2B4C7E]">
-              {selectedExam.coleta && (
-                <div className="rounded-2xl border border-[#D4E3F5] bg-[#F4F9FF] p-5">
-                  <h3 className="font-display text-[16px] font-bold text-[#174B94]">
-                    Orientações de coleta e preparo
-                  </h3>
-                  <p className="mt-1.5 whitespace-pre-line">{selectedExam.coleta}</p>
-                </div>
-              )}
-
-              {selectedExam.referencia && (
-                <div>
-                  <h3 className="font-display text-[16px] font-bold text-[#174B94]">
-                    Valores de referência
-                  </h3>
-                  <p className="mt-1.5 whitespace-pre-line tabular-nums">{selectedExam.referencia}</p>
-                </div>
-              )}
-
-              {selectedExam.interpretacao && (
-                <div>
-                  <h3 className="font-display text-[16px] font-bold text-[#174B94]">
-                    Interpretação clínica
-                  </h3>
-                  <p className="mt-1.5 whitespace-pre-line">{selectedExam.interpretacao}</p>
-                </div>
-              )}
-            </div>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-[#E8F0FA] pt-5">
-              <a
-                href={WHATSAPP_DEFAULT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#1A9E52] px-5 py-3 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#158444]"
-              >
-                <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                <span>Agendar exame pelo WhatsApp</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => setSelectedExam(null)}
-                className="cursor-pointer rounded-xl border border-[#D4E3F5] bg-white px-5 py-3 text-[14.5px] font-semibold text-[#174B94] transition-colors hover:bg-[#F2F7FF]"
-              >
-                Fechar
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 };

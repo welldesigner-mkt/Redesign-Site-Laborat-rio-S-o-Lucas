@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Clock, MapPin, Phone, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { useDialogA11y } from '../hooks/useDialogA11y';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import {
   LabUnit,
@@ -30,23 +31,12 @@ export const InteractiveModal: React.FC<InteractiveModalProps> = ({
   onSwitchModal,
   onNavigate,
 }) => {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [contactForm, setContactForm] = useState({ name: '', contact: '', message: '' });
   const [contactError, setContactError] = useState<string | null>(null);
   const [contactSent, setContactSent] = useState(false);
 
-  useEffect(() => {
-    if (!activeModal) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [activeModal, onClose]);
+  useDialogA11y(activeModal !== null, onClose, dialogRef);
 
   useEffect(() => {
     setContactError(null);
@@ -76,6 +66,8 @@ export const InteractiveModal: React.FC<InteractiveModalProps> = ({
           onClick={onClose}
         >
           <motion.div
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
@@ -84,7 +76,7 @@ export const InteractiveModal: React.FC<InteractiveModalProps> = ({
             exit={{ opacity: 0, y: 14, scale: 0.97 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[88vh] w-full max-w-[660px] overflow-y-auto overscroll-contain rounded-[24px] border border-[#E2ECF7] bg-white p-6 shadow-2xl sm:p-8"
+            className="max-h-[88vh] w-full max-w-[660px] overflow-y-auto overscroll-contain rounded-[24px] border border-[#E2ECF7] bg-white p-6 shadow-2xl focus:outline-none sm:p-8"
           >
             <div className="flex items-center justify-between gap-4 border-b border-[#E8F0FA] pb-4">
               <h2 id="modal-title" className="font-display text-[24px] font-bold text-[#174B94]">
