@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #ffffff;
+    color: #173068;
+    scrollbar-width: thin;
+    scrollbar-color: #2bb0ed #081130;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  button,
+  input,
+  select,
+  textarea,
+  .font-display {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #081130;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2bb0ed;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1a96d1;
+}
+
+/* NuvemUP 0.5s hover arrow-reveal button pattern */
+.nuvem-btn {
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.5s ease,
+    color 0.5s ease,
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.nuvem-btn-cyan:hover,
+.nuvem-btn-cyan:focus-visible {
+  background-color: #1ea3e0;
+  box-shadow: 0 10px 24px -4px rgba(43, 176, 237, 0.45);
+}
+
+.nuvem-btn .nuvem-btn-arrow {
+  display: inline-flex;
+  width: 0;
+  opacity: 0;
+  margin-left: 0;
+  transform: scale(0);
+  overflow: hidden;
+  transition:
+    width 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.5s ease,
+    margin-left 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nuvem-btn:hover .nuvem-btn-arrow,
+.nuvem-btn:focus-visible .nuvem-btn-arrow {
+  width: 18px;
+  opacity: 1;
+  margin-left: 6px;
+  transform: scale(1);
+}
+
+/* NuvemUP-style sibling-shrink & highlight hover on service cards */
+.sl-service-card {
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s ease,
+    background-color 0.5s ease;
+}
+
+@media (min-width: 1024px) {
+  .sl-service-grid:hover .sl-service-card {
+    transform: scale(0.96);
+  }
+
+  .sl-service-grid .sl-service-card:hover {
+    transform: scale(1.04) translateY(-4px);
+    box-shadow: 0 20px 40px -12px rgba(8, 17, 48, 0.32);
+    z-index: 2;
+  }
+}
+
+.sl-unit-card img,
+.sl-unit-card .sl-unit-visual {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sl-unit-card:hover img,
+.sl-unit-card:hover .sl-unit-visual {
+  transform: scale(1.05);
+}
+
+.sl-review-card {
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s ease;
+}
+
+.sl-review-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -12px rgba(23, 75, 148, 0.18);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 40s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee {
+    animation: none;
+  }
+
+  .nuvem-btn,
+  .nuvem-btn .nuvem-btn-arrow,
+  .sl-service-card,
+  .sl-unit-card img,
+  .sl-unit-card .sl-unit-visual,
+  .sl-review-card {
+    transition: none;
+  }
+}
