@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Mail, Menu, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { CalendarCheck, Menu, X } from 'lucide-react';
+import { AnimatePresence, m } from 'motion/react';
 import { ModalKind, NAV_ITEMS, NavItem, PageRoute, ROUTE_PATHS } from '../data/saoLucasData';
 import { SaoLucasLogo } from './SaoLucasLogo';
 
@@ -40,16 +40,13 @@ export const Navbar: React.FC<NavbarProps> = ({ activeRoute, onNavigate, onOpenM
   };
 
   return (
-    <motion.header
-      initial={{ y: -28, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
         scrolled
-          ? 'bg-[#253274]/88 shadow-[0_8px_30px_rgba(8,17,48,0.28)] backdrop-blur-md border-b border-white/15'
+          ? 'border-b border-white/15 bg-[#253274]/88 shadow-[0_8px_30px_rgba(8,17,48,0.28)] backdrop-blur-md'
           : activeRoute === 'home'
-            ? 'bg-[#26347A]/55 backdrop-blur-md border-b border-white/10'
-            : 'bg-[#26347A] border-b border-transparent'
+            ? 'border-b border-white/10 bg-[#26347A]/55 backdrop-blur-md'
+            : 'border-b border-transparent bg-[#26347A]'
       }`}
     >
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-6 py-3.5 lg:px-12">
@@ -92,35 +89,55 @@ export const Navbar: React.FC<NavbarProps> = ({ activeRoute, onNavigate, onOpenM
               setMobileOpen(false);
               onOpenModal('contato');
             }}
-            aria-label="Contato e agendamento"
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl text-white transition-colors duration-200 hover:bg-white/15 hover:text-[#7CE0FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2BB0ED]"
+            aria-label="Agendamento e contato"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl text-white transition-colors duration-150 hover:bg-white/15 hover:text-[#7CE0FF] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2BB0ED]"
           >
-            <Mail className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+            <CalendarCheck className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
           </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/20 text-white transition-colors hover:bg-white/10 lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2BB0ED]"
+            className="relative inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/20 text-white transition-colors duration-150 hover:bg-white/10 active:scale-[0.96] lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2BB0ED]"
             aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            )}
+            <AnimatePresence mode="wait" initial={false}>
+              {mobileOpen ? (
+                <m.span
+                  key="close"
+                  initial={{ opacity: 0, scale: 0.7, filter: 'blur(3px)' }}
+                  animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, scale: 0.7, filter: 'blur(3px)' }}
+                  transition={{ type: 'spring', duration: 0.22, bounce: 0 }}
+                  className="inline-flex"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </m.span>
+              ) : (
+                <m.span
+                  key="menu"
+                  initial={{ opacity: 0, scale: 0.7, filter: 'blur(3px)' }}
+                  animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, scale: 0.7, filter: 'blur(3px)' }}
+                  transition={{ type: 'spring', duration: 0.22, bounce: 0 }}
+                  className="inline-flex"
+                >
+                  <Menu className="h-5 w-5" aria-hidden="true" />
+                </m.span>
+              )}
+            </AnimatePresence>
           </button>
         </div>
       </div>
 
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
+          <m.div
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             className="border-t border-white/15 bg-[#1B2763]/95 px-6 py-4 shadow-2xl backdrop-blur-lg lg:hidden"
           >
             <nav className="mx-auto flex max-w-[1440px] flex-col gap-1" aria-label="Navegação móvel">
@@ -131,7 +148,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeRoute, onNavigate, onOpenM
                   onNavigate('home');
                 }}
                 aria-current={activeRoute === 'home' ? 'page' : undefined}
-                className={`w-full cursor-pointer rounded-xl px-4 py-3 text-left text-[15px] font-medium transition-colors hover:bg-white/10 hover:text-[#7CE0FF] ${
+                className={`w-full cursor-pointer rounded-xl px-4 py-3 text-left text-[15px] font-medium transition-colors duration-150 hover:bg-white/10 hover:text-[#7CE0FF] ${
                   activeRoute === 'home' ? 'bg-white/10 text-[#7CE0FF]' : 'text-white/90'
                 }`}
               >
@@ -145,7 +162,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeRoute, onNavigate, onOpenM
                     type="button"
                     onClick={() => handleNavClick(item)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`w-full cursor-pointer rounded-xl px-4 py-3 text-left text-[15px] font-medium transition-colors hover:bg-white/10 hover:text-[#7CE0FF] ${
+                    className={`w-full cursor-pointer rounded-xl px-4 py-3 text-left text-[15px] font-medium transition-colors duration-150 hover:bg-white/10 hover:text-[#7CE0FF] ${
                       isActive ? 'bg-white/10 text-[#7CE0FF]' : 'text-white/90'
                     }`}
                   >
@@ -159,14 +176,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeRoute, onNavigate, onOpenM
                   setMobileOpen(false);
                   onOpenModal('contato');
                 }}
-                className="mt-2 w-full cursor-pointer rounded-xl bg-[#2BB0ED] px-5 py-3 text-center text-[15px] font-semibold text-[#081536] transition-colors hover:bg-[#49C0F5]"
+                className="mt-2 w-full cursor-pointer rounded-xl bg-[#2BB0ED] px-5 py-3 text-center text-[15px] font-semibold text-[#081536] transition-transform duration-150 hover:bg-[#49C0F5] active:scale-[0.96]"
               >
                 Agende sua consulta
               </button>
             </nav>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 };

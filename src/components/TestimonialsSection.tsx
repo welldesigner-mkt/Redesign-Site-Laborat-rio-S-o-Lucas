@@ -26,11 +26,11 @@ const GoogleMark: React.FC = () => (
 
 export const TestimonialsSection: React.FC = () => {
   return (
-    <section id="depoimentos" className="overflow-x-clip bg-white py-20 lg:py-24">
+    <section id="depoimentos" className="sl-below-fold overflow-x-clip bg-white py-20 lg:py-24">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
         <ParallaxReveal direction="up">
           <h2 className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[42px] text-balance">
-            O que falam sobre nós
+            <span className="font-normal">O que falam</span> sobre{'\u00A0'}nós
           </h2>
         </ParallaxReveal>
 
@@ -45,7 +45,9 @@ export const TestimonialsSection: React.FC = () => {
                       alt={`Foto de ${review.author}`}
                       width={40}
                       height={40}
+                      loading="lazy"
                       decoding="async"
+                      referrerPolicy="no-referrer"
                       className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-[#D4E3F5]"
                     />
                     <div>
@@ -71,7 +73,9 @@ export const TestimonialsSection: React.FC = () => {
                   ))}
                 </div>
 
-                <p className="mt-4 text-[15px] leading-[1.6] text-[#1E293B]">{review.text}</p>
+                <p className="mt-4 text-[15px] leading-[1.6] text-[#1E293B] text-pretty">
+                  {review.text}
+                </p>
               </article>
             </ParallaxReveal>
           ))}

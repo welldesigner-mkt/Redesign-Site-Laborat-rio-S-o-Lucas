@@ -28,9 +28,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             >
               <SaoLucasLogo className="h-11 w-auto" variant="white" />
             </button>
-            <p className="mt-4 max-w-[360px] text-[14.5px] leading-[1.6] text-white/80">
+            <p className="mt-4 max-w-[360px] text-[14.5px] leading-[1.6] text-white/80 text-pretty">
               Cuidando da qualidade técnica de seus exames, com atenção no atendimento ao cliente e
-              valorização de seus colaboradores.
+              valorização de seus{'\u00A0'}colaboradores.
             </p>
             <div className="mt-6 flex items-center gap-3">
               <a
@@ -65,7 +65,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Column 2: Navegação */}
           <div className="md:col-span-3">
-            <h3 className="text-[13px] font-semibold text-white/60">
+            <h3 className="text-[13px] font-semibold text-white/80">
               Navegação
             </h3>
             <ul className="mt-4 space-y-3 text-[15px]">
@@ -128,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Column 3: Contato */}
           <div className="md:col-span-4">
-            <h3 className="text-[13px] font-semibold text-white/60">
+            <h3 className="text-[13px] font-semibold text-white/80">
               Contato
             </h3>
             <div className="mt-4 space-y-2 text-[15px] text-white/85 tabular-nums">
@@ -164,8 +164,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
         <hr className="mt-12 border-t border-white/10" />
 
-        <div className="mt-6 text-[13.5px] text-white/60">
-          © 2026 Laboratório São Lucas — Todos os direitos reservados.
+        <div className="mt-6 text-[13.5px] text-white/75 text-pretty">
+          © 2026 Laboratório São Lucas — Todos os direitos{'\u00A0'}reservados.
         </div>
       </div>
     </footer>

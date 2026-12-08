@@ -41,13 +41,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate, on
   };
 
   return (
-    <section id="ajuda" className="relative overflow-x-clip bg-white">
+    <section id="ajuda" className="sl-below-fold relative overflow-x-clip bg-white">
       {/* Dark navy top band matching Figma rounded-top split backdrop */}
       <div className="rounded-t-[32px] bg-[#081130] pt-16 pb-36 lg:rounded-t-[40px] lg:pt-20 lg:pb-44">
         <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           <ParallaxReveal direction="up">
             <h2 className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[42px] text-balance">
-              Veja como podemos ajudar
+              <span className="font-normal">Veja como</span> podemos{'\u00A0'}ajudar
             </h2>
           </ParallaxReveal>
         </div>
@@ -61,7 +61,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate, on
               <button
                 type="button"
                 onClick={() => handleCardClick(card)}
-                className="sl-service-card group flex h-full w-full cursor-pointer flex-col justify-between rounded-[22px] bg-[#E1F2FE] p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2BB0ED]"
+                className="sl-service-card group flex h-full w-full cursor-pointer flex-col justify-between rounded-[22px] bg-[#E1F2FE] p-4 text-left active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2BB0ED]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
@@ -85,8 +85,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate, on
                     alt={card.imageAlt}
                     width={400}
                     height={260}
+                    loading="lazy"
                     decoding="async"
-                    className="block aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    referrerPolicy="no-referrer"
+                    className="block aspect-[16/10] w-full object-cover transition-transform duration-250 group-hover:scale-105"
                   />
                 </div>
               </button>

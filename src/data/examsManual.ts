@@ -137,12 +137,7 @@ export const EXAMS_MANUAL: ManualExamItem[] = [
     "material": "Urina pré-jornada de trabalho",
     "sinonimo": "Estireno",
     "metodo": "Cromatografia Liquida de Alta Performance – HPLC",
-    "resultado": "7 dias"
-  },
-  {
-    "id": "a-12",
-    "name": "Temperatura .:Sob refrigeração",
-    "letter": "A",
+    "resultado": "7 dias",
     "coleta": "Coletar urina de pré jornada de trabalho em frasco de coleta de urina limpo e sem aditivo. Manter a amostra refrigerada para o envio ao laboratório.",
     "interpretacao": "Uso: indicador biológico de exposição/intoxicação ao estireno. Valores aumentados: intoxicação ao estireno.",
     "referencia": "Exposição ao Estireno:\nIBMP*: até 0,8 g/g de creatinina\nExposição ao Etil-benzeno:\nIBMP*: até 1,5 g/g de creatinina\n*Índice Biológico Máximo Permitido (NR-7).\nMétodo desenvolvido ’in house’ pelo Alvaro Centro de Análises e Pesquisas Clínicas."
@@ -226,12 +221,7 @@ export const EXAMS_MANUAL: ManualExamItem[] = [
     "material": "fezes",
     "sinonimo": "Teste do Sudan III",
     "metodo": "Sudam III",
-    "resultado": "5 dias"
-  },
-  {
-    "id": "a-20",
-    "name": "Temperatura .:Sob refrigeração",
-    "letter": "A",
+    "resultado": "5 dias",
     "coleta": "Coletar fezes, vedar o frasco.",
     "interpretacao": "Uso: avaliação diagnóstica de esteatorréia. Processos de má digestão e malabsorção podem causar esteatorréia. Pacientes com má digestão excretam triglicérides, enquanto pacientes com malabsorção excretam ácidos graxos em excesso. Esta análise permite esta distinção. Em casos de insuficiência exócrina pancreática, contudo, a liberação de triglicérides pode ser normal. A pesquisa de ácidos graxos encontra-se alterada em casos de insuficiência exócrina pancreática ou condições malabsortivas de intestino delgado. Interferentes: metamucil, bário, bismuto, enzimas pancreáticas.",
     "referencia": "A presença de até 100 gotículas por campo\n(450 x aum.) é considerada normal."
@@ -410,12 +400,7 @@ export const EXAMS_MANUAL: ManualExamItem[] = [
     "id": "a-36",
     "name": "Análise de água",
     "letter": "A",
-    "material": "água"
-  },
-  {
-    "id": "a-37",
-    "name": "Volume: 1 frasco de 100 mL, e 1 frasco de 50 mL",
-    "letter": "A",
+    "material": "água",
     "metodo": "Bioclin",
     "resultado": "5 dias",
     "coleta": "Para coleta de água de torneiras: Fazer higienização das mãos com água e sabão. Vestir luva descartável; Limpar com álcool a parte externa da torneira; Abrir a torneira e deixar correr a água durante 3 minutos para esgotar a água parada no cano; Abrir o frasco com cuidado para não tocar em seu interior nem no interior da tampa; Encher o frasco maior até a marca indicada (100mL); Encher o frasco menor até a boca, cuidando para que não produza bolhas; Fechar bem os frascos.\nPara coleta em poços artesianos e semi-artesianos:\nConvém utilizar uma torneira colocada no conduto ascendente do poço (torneira de descarga). Proceder como citado acima (coleta de água de torneira), deixando a água correr antes da coleta durante uns 5 minutos.\nPoços ou cisternas:\nPode-se fazer o uso de balde de metal, caso não haja torneira, porém o mesmo deve ser muito bem lavado internamente e externamente, em seguida deve-se limpar com álcool; Submergir o balde na água; Depois do balde cheio, transferir a amostra para o frasco estéril, utilizando luva, tomando os devidos cuidados para não contaminar a mostra e em seguida fechar bem o frasco.\nÁguas de efluentes, rios, lagos, vertentes e mananciais:\nPode-se fazer o uso de balde de metal, porém o mesmo deve ser muito bem lavado internamente e externamente, em seguida deve-se limpar com álcool; Vestir as luvas; Abrir o frasco com cuidado para não tocar em seu interior nem no interior da tampa; Mergulhar o frasco não muito próximo à borda; Cuidar para manter o frasco em sentido contrário ao da correnteza do rio; Encher o frasco maior até a marca indicada (100mL); Encher o frasco menor até a boca, cuidando para que não produza bolhas; Fechar bem os frascos.\nÁguas de piscina, clubes, academias, condomínios, estâncias… Fazer higienização das mãos com água e sabão. Vestir luva descartável; No caso de torneiras, fazer higienização da mesma como citado no item 1 desta instrução; Pode-se fazer o uso de balde de metal, caso não haja torneira, porém o mesmo deve ser muito bem lavado internamente e externamente, em seguida deve-se limpar com álcool; Submergir o balde na água, transferir a amostra para os frascos estéreis; Encher o frasco maior até a marca indicada (100mL); Encher o frasco menor até a boca, cuidando para que não produza bolhas; Fechar bem os frascos.\nObservações importantes:\nPara análise da água, somente serão aceitos os frascos fornecidos pelo laboratório. Após realizar a coleta, identificar os frascos contendo as amostras. Acondicionar as amostras sob refrigeração em uma caixa térmica, com gelo reciclável ou gelo comum. A amostra deverá chegar à recepção do laboratório com temperatura máxima de 8 oC , a fim de evitar interferência nos resultados; O tempo entre a coleta e o recebimento da amostra pelo laboratório não deve exceder 2 horas.\nValor de Referência:\nAusência de coliformes totais e fecais."
@@ -460,21 +445,10 @@ export const EXAMS_MANUAL: ManualExamItem[] = [
     "material": "soro",
     "sinonimo": "anticorpos antipeptídeo citrulinado cíclico",
     "metodo": "Fluorimetria",
-    "resultado": "5 dias"
-  },
-  {
-    "id": "a-42",
-    "name": "Temperatura .:Sob refrigeração",
-    "letter": "A",
+    "resultado": "5 dias",
     "coleta": "Jejum não obrigatório.",
-    "interpretacao": "Uso: Diagnóstico precoce e prognóstico da Artrite Reumatóide O fator reumatóide (FR) tem sido usado como marcador de Artrite reumatóide há mais de meio século, entretanto tem uma especificidade muito baixa (59 a 65%), pois pode ser encontrado em diversas outras doenças reumáticas auto-imunes, doenças infecciosas, neoplásicas e mesmo em uma considerável fração de indivíduos sadios(1,3). Ademais, o FR é detectado em somente 33% dos pacientes que se encontram na fase inicial da doença.Recentemente foi descoberto os anticorpos anti CCP que possuem melhor utilidade na discriminação de pacientes com AR. A sensibilidade é comparável ao FR , porém com uma especificidade de 96%. Em literatura recente, aproximadamente 70% dos pacientes com AR são positivos para anti CCP(2).Uma análise global de diversos estudos com pacientes europeus e norte-americanos evidenciou sensibilidade de 78% e especificidade de 96% para os anticorpos anti-CCP contra sensibilidade de 74% e especificidade de 65% para o FR IgM. Ademais, vários estudos têm demonstrado que os anticorpos anti-CCP ocorrem precocemente no curso da doença, podendo até mesmo preceder a eclosão clínica da mesma(4,5,6).A associação dos dois testes , FR + Anti CCP aumenta a sensibilidade e a especificidade no diagnóstico da AR. 1.Baeten D, et al. Specific presence of intracellular citrullinated proteins in rheumatoid arthritis synovium. Arthritis Rheum ; 44:2255-2262,2001. 2.Bizzaro N, et al. Diagnostic accuracy of the anti citrulline antibody assay for rheumatoid arthritis. Clin Chem ; 47:1089-1093,2001. 3.Kim JK and MH Weisman. When does rheumatoid arthritis begin and why do we need to know? Arthritis Rheum ; 43:473-84,2000. 4.van Gaalen FA, Linn-Rasker SP, van Venrooij WJ, de Jong BA, Breedveld FC, Verweij CL, Toes RE, Huizinga TW. Autoantibodies to cyclic citrullinated peptides predict progression to rheumatoid arthritis in patients with undifferentiated arthritis: a prospective cohort study. Arthritis Rheum ;50(3):709-15,2004. 5.Nielen MM, van Schaardenburg D, Reesink HW, van de Stadt RJ, van der Horst-Bruinsma IE, de Koning MH, Habibuw MR, Vandenbroucke JP, Dijkmans BA. Specific autoantibodies precede the symptoms of rheumatoid arthritis: a study of serial measurements in blood donors Arthritis Rheum ;50(2):380-6,2004. 6.Saraux A, Berthelot JM, Devauchelle V, Bendaoud B, Chales G, Le Henaff C, Thorel JB, Hoang S, Jousse S, Baron D, Le Goff P, Youinou P. Value of antibodies to citrulline-containing peptides for diagnosing early rheumatoid arthritis. J Rheumatol ;30(12):2535-9,2003.",
-    "referencia": "Negativo : Inferior a 7 U/mL\nIndeterminado : Entre 7 até 10 U/mL"
-  },
-  {
-    "id": "a-43",
-    "name": "Positivo : Superior a 10 U/mL",
-    "letter": "A",
-    "interpretacao": "Um resultado positivo indica presença de anticorpos IgG Anti-CCP e sugere a possibilidade de Artrite Reumatóide."
+    "interpretacao": "Uso: Diagnóstico precoce e prognóstico da Artrite Reumatóide. O fator reumatóide (FR) tem sido usado como marcador de Artrite reumatóide há mais de meio século, entretanto tem uma especificidade muito baixa (59 a 65%), pois pode ser encontrado em diversas outras doenças reumáticas auto-imunes, doenças infecciosas, neoplásicas e mesmo em uma considerável fração de indivíduos sadios(1,3). Ademais, o FR é detectado em somente 33% dos pacientes que se encontram na fase inicial da doença. Recentemente foram descobertos os anticorpos anti CCP que possuem melhor utilidade na discriminação de pacientes com AR. A sensibilidade é comparável ao FR, porém com uma especificidade de 96%. Um resultado positivo indica presença de anticorpos IgG Anti-CCP e sugere a possibilidade de Artrite Reumatóide.",
+    "referencia": "Negativo : Inferior a 7 U/mL\nIndeterminado : Entre 7 até 10 U/mL\nPositivo : Superior a 10 U/mL"
   },
   {
     "id": "a-44",
@@ -788,12 +762,7 @@ export const EXAMS_MANUAL: ManualExamItem[] = [
     "material": "soro",
     "sinonimo": "ASO, ASLO",
     "metodo": "Látex",
-    "resultado": "2 dias"
-  },
-  {
-    "id": "a-72",
-    "name": "Temperatura .:Sob refrigeração",
-    "letter": "A",
+    "resultado": "2 dias",
     "coleta": "Jejum de 4 horas. Em crianças pequenas recomenda-se a coleta antes da próxima alimentação.",
     "interpretacao": "Uso: diagnóstico e avaliação de processos infecciosos por Streptococcus do grupo A (principalmente S. pyogenes); diagnóstico e avaliação de febre reumática e glomerulonefrite aguda. A estreptolisina O é uma proteína de capacidade hemolítica, produzida pelos estreptococos do grupo A. Em indivíduos infectados por estes organismos, esta proteína age como antígeno, elicitando resposta imune do paciente. Os títulos iniciam sua ascensão em cerca de 7 dias, atingindo picos em cerca de 14-30 dias. Na ausência de complicações ou reinfecção, estes títulos decrescem a níveis pré-infecção em cerca de 6-12 meses. É possível o encontro de situações falso-positivas, mas, em geral, testes com títulos elevados estão associados a processos infecciosos vigentes ou passados por estreptococos, ou quadros de glomerulonefrites pós-estreptocócicas e febre reumática. Em casos com suspeita clínica e títulos não reagentes ou diminuídos, é recomendável a repetição do teste em períodos de duas a quatro semanas. Títulos persistentemente elevados podem estar associados a estado de portador estreptocócico sem patologia associada.",
     "referencia": "Não Reagente: < 200,0 UI/mL"
@@ -1930,12 +1899,7 @@ export const EXAMS_MANUAL: ManualExamItem[] = [
     "id": "e-170",
     "name": "ESPERMOGRAMA",
     "letter": "E",
-    "material": "esperma"
-  },
-  {
-    "id": "e-171",
-    "name": "Volume .:Todo volume coletado",
-    "letter": "E",
+    "material": "esperma",
     "metodo": "Câmara de Makler (contagem)",
     "resultado": "3 dias",
     "coleta": "Abstinência sexual não inferior a 3 dias e nem superior a 5 dias. Atenção: Este exame somente poderá ser coletado no Laboratório.",
@@ -3618,6 +3582,7 @@ export const EXAMS_MANUAL: ManualExamItem[] = [
     "id": "s-316",
     "name": "SÓDIO",
     "letter": "S",
+    "material": "soro",
     "sinonimo": "Natremia",
     "metodo": "Eletrodo seletivo",
     "resultado": "2 dias",
@@ -3840,12 +3805,7 @@ export const EXAMS_MANUAL: ManualExamItem[] = [
     "name": "TESTE DO PEZINHO – PERFIL AMPLIADO",
     "letter": "T",
     "material": "papel filtro – sangue",
-    "metodo": "Diversos"
-  },
-  {
-    "id": "t-336",
-    "name": "Volume Lab. .:Papel embebido em sangue total",
-    "letter": "T",
+    "metodo": "Diversos",
     "resultado": "10 dias",
     "coleta": "Colher do pezinho uma gota de sangue em papel filtro vazada nos dois lados do papel. Deixar secar e envolver em papel alumínio. * Coletar a amostra do calcanhar (conforme os procedimentos de coleta) preenchendo todos os círculos frente e verso;",
     "interpretacao": "Diagnóstico de deficiências de aminoácidos e detecção de doenças congênitas.",
@@ -3894,7 +3854,7 @@ export const EXAMS_MANUAL: ManualExamItem[] = [
     "sinonimo": "TG, HTG",
     "metodo": "Quimioluminescência",
     "resultado": "5 dias",
-    "coleta": "Jejum de 8 horas ogrigatório.",
+    "coleta": "Jejum de 8 horas obrigatório.",
     "interpretacao": "Uso: avaliação e acompanhamento de carcinomas; monitoramento do tratamento de pacientes tireoidectomizados. A tireoglobulina é uma glicoproteína produzida pelas células acinares tireoidianas, sendo o principal componente do colóide dos folículos tireoidianos. Valores aumentados: tumor papilífero, tumor folicular, tireoidites autoimunes, doença de Graves. Após tireoidectomia total, valores menores que 6 ng/mL são indicativos de ausência de tecido remanescente. É importante fazer a determinação dos anticorpos anti tireoglobulina juntamente com a dosagem da Tireoglobulina . Caso sejam positivos , falseiam o resultado da Tireoglobulina sérica e este exame está contra indicado.",
     "referencia": "Normais : 2,0 a 60,0 ng/mL\nTiroidectomizados e em terapêutica com hormônios tiroideanos : < 2,0 ng/mL\nSensibilidade do método: 0,1 ng/mL."
   },
@@ -3903,12 +3863,7 @@ export const EXAMS_MANUAL: ManualExamItem[] = [
     "name": "TIROSINA",
     "letter": "T",
     "material": "Plasma heparinizado",
-    "metodo": "Cromatografia Liquida de Alta Performance – HPLC"
-  },
-  {
-    "id": "t-342",
-    "name": "Volume Lab. .:2.0 mL",
-    "letter": "T",
+    "metodo": "Cromatografia Liquida de Alta Performance – HPLC",
     "resultado": "30 dias úteis",
     "coleta": "Jejum de 4 horas.",
     "interpretacao": "Uso: avaliação de anomalias hereditárias ou metabólicas.",

@@ -1,12 +1,14 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import {
+  ABOUT_HOME_IMAGE,
   ABOUT_IMAGE,
   COMPANY_VALUES,
   PageRoute,
   VIVIANE_IMAGE,
   WHATSAPP_DEFAULT_URL,
 } from '../../data/saoLucasData';
+import { PageHero } from '../PageHero';
 import { ParallaxReveal } from '../ParallaxReveal';
 import { WhatsAppIcon } from '../WhatsAppIcon';
 
@@ -17,50 +19,38 @@ interface SobrePageProps {
 export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
   return (
     <div className="bg-white">
-      {/* Page Hero */}
-      <section className="rounded-b-[28px] bg-[#26347A] pt-28 pb-16 text-white lg:rounded-b-[38px] lg:pt-36 lg:pb-20">
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-          <ParallaxReveal direction="up">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[14px] text-white/75">
-              <button
-                type="button"
-                onClick={() => onNavigate('home')}
-                className="cursor-pointer transition-colors hover:text-[#7CE0FF]"
-              >
-                Início
-              </button>
-              <ChevronRight className="h-4 w-4 text-white/50" aria-hidden="true" />
-              <span className="text-white">Sobre nós</span>
-            </nav>
-
-            <h1 className="mt-5 max-w-[780px] font-display text-[36px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[48px] lg:text-[52px] text-balance">
-              Desde 1980, referência em medicina diagnóstica
-            </h1>
-            <p className="mt-4 max-w-[680px] text-[17px] leading-[1.6] text-white/90 sm:text-[18px]">
-              Nossa trajetória é marcada pela precisão técnica, pela inovação e pelo compromisso de
-              cuidar das pessoas com acolhimento e respeito.
-            </p>
-          </ParallaxReveal>
-        </div>
-      </section>
+      <PageHero
+        currentLabel="Sobre nós"
+        onNavigateHome={() => onNavigate('home')}
+        title={
+          <>
+            <span className="font-normal text-white/95">Desde 1980,</span> referência em medicina
+            {'\u00A0'}diagnóstica
+          </>
+        }
+        subtitle={`Nossa trajetória é marcada pela precisão técnica, pela inovação e pelo compromisso de cuidar das pessoas com acolhimento e\u00A0respeito.`}
+        imageSrc={ABOUT_HOME_IMAGE}
+        imageAlt="Recepção acolhedora do Laboratório São Lucas em Teresópolis"
+        imagePositionClass="object-[center_35%]"
+      />
 
       {/* Nossa História */}
       <section className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <ParallaxReveal direction="up" className="lg:col-span-7">
-              <h2 className="font-display text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[40px]">
-                Uma trajetória construída na mesma cidade.
+              <h2 className="font-display text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[40px] text-balance">
+                <span className="font-normal">Uma trajetória construída</span> na mesma{'\u00A0'}cidade.
               </h2>
-              <p className="mt-6 text-[17px] leading-[1.7] text-[#1E3A6D]">
+              <p className="mt-6 text-[17px] leading-[1.7] text-[#1E3A6D] text-pretty">
                 O Laboratório São Lucas é referência em medicina diagnóstica em{' '}
-                <strong>Teresópolis (RJ)</strong> desde 1980.
+                <strong>Teresópolis (RJ)</strong> desde{'\u00A0'}1980.
               </p>
-              <p className="mt-4 text-[16px] leading-[1.7] text-[#2B4C7E]">
+              <p className="mt-4 text-[16px] leading-[1.7] text-[#2B4C7E] text-pretty">
                 Com uma sede técnica (Unidade Matriz) e uma unidade de atendimento no{' '}
                 <strong>Várzea Shopping</strong>, além de parcerias com clínicas na cidade e no
                 interior, o São Lucas está sempre próximo de seus pacientes, oferecendo conforto e
-                praticidade no momento de cuidar da saúde.
+                praticidade no momento de cuidar da{'\u00A0'}saúde.
               </p>
               <ul className="mt-6 space-y-3">
                 <li className="flex items-center gap-3 text-[15.5px] font-medium text-[#174B94]">
@@ -79,6 +69,11 @@ export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
                 <img
                   src={ABOUT_IMAGE}
                   alt="Recepção do Laboratório São Lucas, com o selo de mais de 40 anos de experiência"
+                  width={501}
+                  height={501}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
                   className="block h-auto w-full object-contain"
                 />
               </div>
@@ -94,11 +89,10 @@ export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
             <ParallaxReveal direction="up">
               <article className="h-full rounded-[24px] border border-[#E2ECF7] bg-white p-8">
                 <h2 className="font-display text-[26px] font-bold leading-[1.2] text-[#174B94] sm:text-[30px]">
-                  Nossa missão
+                  <span className="font-normal">Nossa</span>{'\u00A0'}missão
                 </h2>
-                <p className="mt-4 text-[16px] leading-[1.65] text-[#2B4C7E]">
-                  Superar as expectativas de nossos clientes, em um processo contínuo de melhoria e
-                  excelência.
+                <p className="mt-4 text-[16px] leading-[1.65] text-[#2B4C7E] text-pretty">
+                  Superar as expectativas de nossos clientes, em um processo contínuo de melhoria e{'\u00A0'}excelência.
                 </p>
               </article>
             </ParallaxReveal>
@@ -106,11 +100,11 @@ export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
             <ParallaxReveal direction="up" delay={0.06}>
               <article className="h-full rounded-[24px] border border-[#E2ECF7] bg-white p-8">
                 <h2 className="font-display text-[26px] font-bold leading-[1.2] text-[#174B94] sm:text-[30px]">
-                  Nossa visão
+                  <span className="font-normal">Nossa</span>{'\u00A0'}visão
                 </h2>
-                <p className="mt-4 text-[16px] leading-[1.65] text-[#2B4C7E]">
+                <p className="mt-4 text-[16px] leading-[1.65] text-[#2B4C7E] text-pretty">
                   Ser referência em medicina diagnóstica e motivo de orgulho para nossos
-                  colaboradores, contribuindo para uma melhor qualidade de vida das pessoas.
+                  colaboradores, contribuindo para uma melhor qualidade de vida das{'\u00A0'}pessoas.
                 </p>
               </article>
             </ParallaxReveal>
@@ -122,8 +116,8 @@ export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
       <section className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           <ParallaxReveal direction="up" className="text-center">
-            <h2 className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[40px]">
-              Nossos valores
+            <h2 className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[40px] text-balance">
+              <span className="font-normal">Nossos</span>{'\u00A0'}valores
             </h2>
           </ParallaxReveal>
 
@@ -132,7 +126,7 @@ export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
               <ParallaxReveal key={val.title} direction="up" delay={idx * 0.04}>
                 <article className="sl-review-card h-full rounded-[22px] border border-[#E2ECF7] bg-[#F8FBFF] p-7">
                   <h3 className="font-display text-[21px] font-bold text-[#174B94]">{val.title}</h3>
-                  <p className="mt-2.5 text-[15.5px] leading-[1.6] text-[#2B4C7E]">
+                  <p className="mt-2.5 text-[15.5px] leading-[1.6] text-[#2B4C7E] text-pretty">
                     {val.description}
                   </p>
                 </article>
@@ -147,8 +141,8 @@ export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
         <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <ParallaxReveal direction="up" className="lg:col-span-7">
-              <h2 className="font-display text-[32px] font-bold leading-[1.15] text-[#174B94] sm:text-[40px]">
-                Viviane Pires Maciel
+              <h2 className="font-display text-[32px] font-bold leading-[1.15] text-[#174B94] sm:text-[40px] text-balance">
+                <span className="font-normal">Viviane</span> Pires{'\u00A0'}Maciel
               </h2>
               <p className="mt-2 text-[16px] font-semibold text-[#355380] tabular-nums">
                 Técnica responsável · CRBio02: 32.743/02
@@ -185,6 +179,11 @@ export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
                 <img
                   src={VIVIANE_IMAGE}
                   alt="Viviane Pires Maciel, técnica responsável do Laboratório São Lucas"
+                  width={930}
+                  height={1600}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
                   className="block aspect-[3/4] w-full object-cover object-top"
                 />
               </div>
@@ -196,11 +195,11 @@ export const SobrePage: React.FC<SobrePageProps> = ({ onNavigate }) => {
       {/* Bottom Navy CTA */}
       <section className="bg-white px-4 py-12 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-[1440px] rounded-[28px] bg-[#174B94] px-6 py-12 text-center text-white lg:rounded-[36px] lg:py-16">
-          <h2 className="font-display text-[28px] font-bold sm:text-[36px]">
-            Quer agendar um exame?
+          <h2 className="font-display text-[28px] font-bold sm:text-[36px] text-balance">
+            <span className="font-normal text-white/95">Quer agendar</span> um{'\u00A0'}exame?
           </h2>
-          <p className="mx-auto mt-3 max-w-[540px] text-[16px] text-white/90 sm:text-[17px]">
-            Fale com a nossa equipe pelo WhatsApp e tire suas dúvidas.
+          <p className="mx-auto mt-3 max-w-[540px] text-[16px] text-white/90 sm:text-[17px] text-pretty">
+            Fale com a nossa equipe pelo WhatsApp e tire suas{'\u00A0'}dúvidas.
           </p>
           <div className="mt-7 flex justify-center">
             <a

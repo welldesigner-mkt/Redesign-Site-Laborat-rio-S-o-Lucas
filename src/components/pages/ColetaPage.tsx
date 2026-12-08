@@ -1,18 +1,23 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
+  Check,
   CheckCircle2,
-  ChevronRight,
   Clock,
+  Copy,
   Phone,
 } from 'lucide-react';
 import {
   COLETA_IMAGE,
+  HomeCollectionFieldErrors,
   PageRoute,
   WHATSAPP_COLETA_URL,
+  buildHomeCollectionMessageText,
   buildHomeCollectionWhatsAppUrl,
-  validateHomeCollection,
+  formatBrazilPhoneInput,
+  validateHomeCollectionFields,
 } from '../../data/saoLucasData';
+import { PageHero } from '../PageHero';
 import { ParallaxReveal } from '../ParallaxReveal';
 import { WhatsAppIcon } from '../WhatsAppIcon';
 
@@ -28,82 +33,78 @@ export const ColetaPage: React.FC<ColetaPageProps> = ({ onNavigate }) => {
     address: '',
     notes: '',
   });
-  const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<HomeCollectionFieldErrors>({});
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const handleFieldChange = (field: keyof typeof form, value: string) => {
+    const nextValue = field === 'phone' ? formatBrazilPhoneInput(value) : value;
+    setForm((prev) => ({ ...prev, [field]: nextValue }));
+    if (field in fieldErrors && fieldErrors[field as keyof HomeCollectionFieldErrors]) {
+      setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const validationError = validateHomeCollection(form);
-    if (validationError) {
-      setError(validationError);
+    const errors = validateHomeCollectionFields(form);
+    if (errors.name || errors.phone || errors.email || errors.address) {
+      setFieldErrors(errors);
       setSubmittedUrl(null);
       return;
     }
-    setError(null);
+    setFieldErrors({});
+    setCopied(false);
     setSubmittedUrl(buildHomeCollectionWhatsAppUrl(form));
+  };
+
+  const handleCopyMessage = async () => {
+    const text = buildHomeCollectionMessageText(form);
+    try {
+      await navigator.clipboard?.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
     <div className="bg-white">
-      {/* Page Hero */}
-      <section className="rounded-b-[28px] bg-[#26347A] pt-28 pb-16 text-white lg:rounded-b-[38px] lg:pt-36 lg:pb-20">
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <ParallaxReveal direction="left" className="lg:col-span-7">
-              <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[14px] text-white/75">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('home')}
-                  className="cursor-pointer transition-colors hover:text-[#7CE0FF]"
-                >
-                  Início
-                </button>
-                <ChevronRight className="h-4 w-4 text-white/50" aria-hidden="true" />
-                <span className="text-white">Coleta domiciliar</span>
-              </nav>
-
-              <h1 className="mt-5 font-display text-[36px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[48px] lg:text-[52px]">
-                A gente vai até você.
-              </h1>
-              <p className="mt-4 max-w-[600px] text-[17px] leading-[1.6] text-white/90 sm:text-[18px]">
-                Para facilitar a sua vida, o Laboratório São Lucas leva a coleta até a sua casa —
-                com a mesma equipe técnica e o mesmo rigor das nossas unidades.
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href={WHATSAPP_COLETA_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="nuvem-btn nuvem-btn-cyan inline-flex items-center gap-2.5 rounded-[14px] bg-[#2BB0ED] px-6 py-3.5 text-[15px] font-semibold text-[#081536]"
-                >
-                  <WhatsAppIcon className="h-5 w-5 shrink-0" />
-                  <span>Pedir orçamento</span>
-                  <span className="nuvem-btn-arrow" aria-hidden="true">
-                    <ArrowRight className="h-4 w-4" />
-                  </span>
-                </a>
-                <a
-                  href="#formulario-coleta"
-                  className="inline-flex items-center rounded-[14px] border border-white/30 bg-white/10 px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white/20"
-                >
-                  Preencher formulário
-                </a>
-              </div>
-            </ParallaxReveal>
-
-            <ParallaxReveal direction="right" className="lg:col-span-5">
-              <div className="overflow-hidden rounded-[24px] bg-[#141F48] shadow-[0_24px_50px_rgba(8,17,48,0.4)]">
-                <img
-                  src={COLETA_IMAGE}
-                  alt="Profissional do Laboratório São Lucas ao lado do carro de coleta domiciliar"
-                  className="block aspect-[16/10] w-full object-cover"
-                />
-              </div>
-            </ParallaxReveal>
-          </div>
+      <PageHero
+        currentLabel="Coleta domiciliar"
+        onNavigateHome={() => onNavigate('home')}
+        title={
+          <>
+            <span className="font-normal text-white/95">A gente vai</span> até{'\u00A0'}você.
+          </>
+        }
+        subtitle={`Para facilitar a sua vida, o Laboratório São Lucas leva a coleta até a sua casa — com a mesma equipe técnica e o mesmo rigor das nossas\u00A0unidades.`}
+        imageSrc={COLETA_IMAGE}
+        imageAlt="Profissional do Laboratório São Lucas ao lado do carro de coleta domiciliar"
+        imagePositionClass="object-[65%_25%]"
+      >
+        <div className="flex flex-wrap gap-3">
+          <a
+            href={WHATSAPP_COLETA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nuvem-btn nuvem-btn-cyan inline-flex min-h-[44px] items-center gap-2.5 rounded-[14px] bg-[#2BB0ED] px-6 py-3.5 text-[15px] font-semibold text-[#081536]"
+          >
+            <WhatsAppIcon className="h-5 w-5 shrink-0" />
+            <span>Pedir orçamento</span>
+            <span className="nuvem-btn-arrow" aria-hidden="true">
+              <ArrowRight className="h-4 w-4" />
+            </span>
+          </a>
+          <a
+            href="#formulario-coleta"
+            className="inline-flex min-h-[44px] items-center rounded-[14px] border border-white/30 bg-white/10 px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white/20"
+          >
+            Preencher formulário
+          </a>
         </div>
-      </section>
+      </PageHero>
 
       {/* Contact Strip */}
       <section className="bg-[#F6FAFF] py-12">
@@ -169,25 +170,24 @@ export const ColetaPage: React.FC<ColetaPageProps> = ({ onNavigate }) => {
         <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             <ParallaxReveal direction="up" className="lg:col-span-5">
-              <h2 className="font-display text-[32px] font-bold leading-[1.15] text-[#174B94] sm:text-[40px]">
-                Solicite a sua coleta domiciliar
+              <h2 className="font-display text-[32px] font-bold leading-[1.15] text-[#174B94] sm:text-[40px] text-balance">
+                <span className="font-normal">Solicite a sua</span> coleta{'\u00A0'}domiciliar
               </h2>
-              <p className="mt-4 text-[16.5px] leading-[1.65] text-[#2B4C7E]">
-                Preencha os dados ao lado e a nossa equipe retorna com o orçamento e os horários
-                disponíveis.
+              <p className="mt-4 text-[16.5px] leading-[1.65] text-[#2B4C7E] text-pretty">
+                Preencha os dados ao lado e a nossa equipe retorna com o orçamento e os horários{'\u00A0'}disponíveis.
               </p>
 
               <ul className="mt-6 space-y-3">
                 <li className="flex items-center gap-3 text-[15.5px] font-medium text-[#174B94]">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#2BB0ED]" aria-hidden="true" />
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#0B74B8]" aria-hidden="true" />
                   <span>Mesma equipe técnica das unidades</span>
                 </li>
                 <li className="flex items-center gap-3 text-[15.5px] font-medium text-[#174B94]">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#2BB0ED]" aria-hidden="true" />
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#0B74B8]" aria-hidden="true" />
                   <span>Atendimento em Teresópolis e região</span>
                 </li>
                 <li className="flex items-center gap-3 text-[15.5px] font-medium text-[#174B94]">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#2BB0ED]" aria-hidden="true" />
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#0B74B8]" aria-hidden="true" />
                   <span>Resultados disponíveis no portal on-line</span>
                 </li>
               </ul>
@@ -198,35 +198,58 @@ export const ColetaPage: React.FC<ColetaPageProps> = ({ onNavigate }) => {
                 {submittedUrl ? (
                   <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-emerald-950">
                     <div className="flex items-center gap-2.5 font-display text-[20px] font-bold">
-                      <CheckCircle2 className="h-6 w-6 text-emerald-600" aria-hidden="true" />
+                      <CheckCircle2 className="h-6 w-6 shrink-0 text-emerald-600" aria-hidden="true" />
                       <span>Pedido de coleta pronto para envio</span>
                     </div>
-                    <p className="mt-2 text-[15px] leading-[1.6]">
-                      Confirmamos os dados de <strong>{form.name}</strong> para o endereço{' '}
-                      <strong>{form.address}</strong>. Clique abaixo para concluir pelo WhatsApp ou
-                      edite seus dados se desejar.
+                    <p className="mt-2 text-[15px] leading-[1.6] text-pretty">
+                      Revise os dados de <strong>{form.name}</strong> para o endereço{' '}
+                      <strong>{form.address}</strong> e envie diretamente pelo{'\u00A0'}WhatsApp:
                     </p>
+                    <pre className="mt-3 whitespace-pre-wrap rounded-xl border border-emerald-200 bg-white/85 p-3.5 font-sans text-[13.5px] leading-[1.5] text-emerald-950">
+                      {buildHomeCollectionMessageText(form)}
+                    </pre>
                     <div className="mt-5 flex flex-wrap gap-3">
                       <a
                         href={submittedUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-xl bg-[#1A9E52] px-5 py-3 text-[14.5px] font-semibold text-white hover:bg-[#158444]"
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#1A9E52] px-5 py-2.5 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#158444] active:scale-[0.96]"
                       >
-                        <WhatsAppIcon className="h-4 w-4" />
-                        Confirmar no WhatsApp
+                        <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                        <span>Confirmar no WhatsApp</span>
                       </a>
                       <button
                         type="button"
-                        onClick={() => setSubmittedUrl(null)}
-                        className="cursor-pointer rounded-xl border border-emerald-300 bg-white px-5 py-3 text-[14.5px] font-semibold text-emerald-900 hover:bg-emerald-100"
+                        onClick={handleCopyMessage}
+                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-emerald-300 bg-white px-4 py-2.5 text-[14.5px] font-semibold text-emerald-900 transition-colors hover:bg-emerald-100 active:scale-[0.96]"
                       >
-                        Fazer outro pedido
+                        {copied ? (
+                          <>
+                            <Check className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                            <span>Pedido copiado</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
+                            <span>Copiar pedido</span>
+                          </>
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSubmittedUrl(null)}
+                        className="inline-flex min-h-[44px] cursor-pointer items-center rounded-xl border border-emerald-300 bg-white px-4 py-2.5 text-[14.5px] font-semibold text-emerald-900 transition-colors hover:bg-emerald-100 active:scale-[0.96]"
+                      >
+                        Editar dados
                       </button>
                     </div>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                    <p className="text-[13px] text-[#47648E]">
+                      Campos marcados com <span className="font-semibold text-[#174B94]">*</span> são obrigatórios.
+                    </p>
+
                     <div>
                       <label htmlFor="coleta-nome" className="block text-[14px] font-semibold text-[#0F244D]">
                         Nome completo *
@@ -235,11 +258,22 @@ export const ColetaPage: React.FC<ColetaPageProps> = ({ onNavigate }) => {
                         id="coleta-nome"
                         type="text"
                         autoComplete="name"
+                        aria-invalid={Boolean(fieldErrors.name)}
+                        aria-describedby={fieldErrors.name ? 'coleta-nome-error' : undefined}
                         value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
+                        onChange={(e) => handleFieldChange('name', e.target.value)}
                         placeholder="Nome completo do paciente"
-                        className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-white px-4 py-2.5 text-[16px] text-[#081536] focus:border-[#2BB0ED] focus:outline-none sm:text-[15px]"
+                        className={`mt-1.5 w-full rounded-xl border px-4 py-2.5 text-[16px] text-[#081536] focus:outline-none sm:text-[15px] ${
+                          fieldErrors.name
+                            ? 'border-rose-500 bg-rose-50/40 focus:border-rose-600'
+                            : 'border-[#D4E3F5] bg-white focus:border-[#2BB0ED]'
+                        }`}
                       />
+                      {fieldErrors.name && (
+                        <p id="coleta-nome-error" role="alert" className="mt-1.5 text-[13px] font-medium text-rose-700">
+                          {fieldErrors.name}
+                        </p>
+                      )}
                     </div>
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -250,27 +284,50 @@ export const ColetaPage: React.FC<ColetaPageProps> = ({ onNavigate }) => {
                         <input
                           id="coleta-tel"
                           type="tel"
+                          inputMode="tel"
                           autoComplete="tel"
+                          aria-invalid={Boolean(fieldErrors.phone)}
+                          aria-describedby={fieldErrors.phone ? 'coleta-tel-error' : undefined}
                           value={form.phone}
-                          onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                          onChange={(e) => handleFieldChange('phone', e.target.value)}
                           placeholder="(21) 99999-9999"
-                          className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-white px-4 py-2.5 text-[16px] text-[#081536] focus:border-[#2BB0ED] focus:outline-none sm:text-[15px]"
+                          className={`mt-1.5 w-full rounded-xl border px-4 py-2.5 text-[16px] text-[#081536] focus:outline-none sm:text-[15px] ${
+                            fieldErrors.phone
+                              ? 'border-rose-500 bg-rose-50/40 focus:border-rose-600'
+                              : 'border-[#D4E3F5] bg-white focus:border-[#2BB0ED]'
+                          }`}
                         />
+                        {fieldErrors.phone && (
+                          <p id="coleta-tel-error" role="alert" className="mt-1.5 text-[13px] font-medium text-rose-700">
+                            {fieldErrors.phone}
+                          </p>
+                        )}
                       </div>
 
                       <div>
                         <label htmlFor="coleta-email" className="block text-[14px] font-semibold text-[#0F244D]">
-                          E-mail
+                          E-mail <span className="font-normal text-[#54719E]">(opcional)</span>
                         </label>
                         <input
                           id="coleta-email"
                           type="email"
                           autoComplete="email"
+                          aria-invalid={Boolean(fieldErrors.email)}
+                          aria-describedby={fieldErrors.email ? 'coleta-email-error' : undefined}
                           value={form.email}
-                          onChange={(e) => setForm({ ...form, email: e.target.value })}
+                          onChange={(e) => handleFieldChange('email', e.target.value)}
                           placeholder="seu@email.com"
-                          className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-white px-4 py-2.5 text-[16px] text-[#081536] focus:border-[#2BB0ED] focus:outline-none sm:text-[15px]"
+                          className={`mt-1.5 w-full rounded-xl border px-4 py-2.5 text-[16px] text-[#081536] focus:outline-none sm:text-[15px] ${
+                            fieldErrors.email
+                              ? 'border-rose-500 bg-rose-50/40 focus:border-rose-600'
+                              : 'border-[#D4E3F5] bg-white focus:border-[#2BB0ED]'
+                          }`}
                         />
+                        {fieldErrors.email && (
+                          <p id="coleta-email-error" role="alert" className="mt-1.5 text-[13px] font-medium text-rose-700">
+                            {fieldErrors.email}
+                          </p>
+                        )}
                       </div>
                     </div>
 
@@ -282,46 +339,52 @@ export const ColetaPage: React.FC<ColetaPageProps> = ({ onNavigate }) => {
                         id="coleta-endereco"
                         type="text"
                         autoComplete="street-address"
+                        aria-invalid={Boolean(fieldErrors.address)}
+                        aria-describedby={fieldErrors.address ? 'coleta-endereco-error' : undefined}
                         value={form.address}
-                        onChange={(e) => setForm({ ...form, address: e.target.value })}
+                        onChange={(e) => handleFieldChange('address', e.target.value)}
                         placeholder="Rua, número, bairro e cidade"
-                        className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-white px-4 py-2.5 text-[16px] text-[#081536] focus:border-[#2BB0ED] focus:outline-none sm:text-[15px]"
+                        className={`mt-1.5 w-full rounded-xl border px-4 py-2.5 text-[16px] text-[#081536] focus:outline-none sm:text-[15px] ${
+                          fieldErrors.address
+                            ? 'border-rose-500 bg-rose-50/40 focus:border-rose-600'
+                            : 'border-[#D4E3F5] bg-white focus:border-[#2BB0ED]'
+                        }`}
                       />
+                      {fieldErrors.address && (
+                        <p id="coleta-endereco-error" role="alert" className="mt-1.5 text-[13px] font-medium text-rose-700">
+                          {fieldErrors.address}
+                        </p>
+                      )}
                     </div>
 
                     <div>
                       <label htmlFor="coleta-obs" className="block text-[14px] font-semibold text-[#0F244D]">
-                        Exames desejados ou observações
+                        Exames desejados ou observações{' '}
+                        <span className="font-normal text-[#54719E]">(opcional)</span>
                       </label>
                       <textarea
                         id="coleta-obs"
                         rows={3}
                         value={form.notes}
-                        onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                        onChange={(e) => handleFieldChange('notes', e.target.value)}
                         placeholder="Informe os exames do pedido médico ou melhor horário..."
                         className="mt-1.5 w-full rounded-xl border border-[#D4E3F5] bg-white px-4 py-2.5 text-[16px] text-[#081536] focus:border-[#2BB0ED] focus:outline-none sm:text-[15px]"
                       />
                     </div>
 
-                    {error && (
-                      <p role="alert" className="rounded-xl bg-rose-50 px-4 py-2.5 text-[14px] font-medium text-rose-700">
-                        {error}
-                      </p>
-                    )}
-
                     <button
                       type="submit"
-                      className="nuvem-btn nuvem-btn-cyan inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2BB0ED] px-6 py-3.5 text-[15px] font-semibold text-[#081536]"
+                      className="nuvem-btn nuvem-btn-cyan inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2BB0ED] px-6 py-3.5 text-[15px] font-semibold text-[#081536] active:scale-[0.96]"
                     >
                       <WhatsAppIcon className="h-5 w-5 shrink-0" />
-                      <span>Enviar pedido pelo WhatsApp</span>
+                      <span>Preparar pedido no WhatsApp</span>
                       <span className="nuvem-btn-arrow" aria-hidden="true">
                         <ArrowRight className="h-4 w-4" />
                       </span>
                     </button>
 
                     <p className="text-center text-[13.5px] text-[#54719E]">
-                      Ao enviar, preparamos seu pedido para confirmação imediata no WhatsApp.
+                      Você poderá revisar ou copiar a mensagem antes de enviar pelo WhatsApp.
                     </p>
                   </form>
                 )}

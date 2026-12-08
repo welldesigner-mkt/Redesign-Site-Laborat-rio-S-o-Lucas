@@ -4,7 +4,7 @@ import { ParallaxReveal } from './ParallaxReveal';
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="sobre" className="overflow-x-clip bg-white py-20 lg:py-28">
+    <section id="sobre" className="sl-below-fold overflow-x-clip bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Reception photo with crisp HTML/CSS/SVG L-notched corner and "+40 anos de experiência" tile */}
@@ -27,6 +27,7 @@ export const AboutSection: React.FC = () => {
                   alt="Recepção do Laboratório São Lucas com placas institucionais"
                   width={1064}
                   height={1600}
+                  loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
                   className="block h-full w-full object-cover object-center"
@@ -38,7 +39,7 @@ export const AboutSection: React.FC = () => {
                   +40
                 </p>
                 <p className="mt-2 font-display text-[15px] font-bold leading-[1.2] text-white sm:text-[18px]">
-                  anos de
+                  anos de{' '}
                   <br />
                   experiência
                 </p>
@@ -49,24 +50,24 @@ export const AboutSection: React.FC = () => {
           {/* Right Column: Institutional Story */}
           <ParallaxReveal direction="up" className="lg:col-span-7">
             <h2 className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#174B94] sm:text-[42px] text-balance">
-              Um pouco da nossa história
+              <span className="font-normal">Um pouco da</span> nossa{'\u00A0'}história
             </h2>
 
             <div className="mt-6 max-w-[65ch] space-y-5 text-[16px] leading-[1.7] text-[#2B4C7E] sm:text-[17px]">
-              <p>
+              <p className="text-pretty">
                 Criado em 1980, o Laboratório São Lucas tem seu compromisso com a medicina
                 diagnóstica, cuidando da qualidade técnica de seus exames, com atenção no
                 atendimento ao cliente e valorização de seus colaboradores. Se consolidou como uma
-                empresa altamente reconhecida na cidade de Teresópolis/RJ.
+                empresa altamente reconhecida na cidade de{'\u00A0'}Teresópolis/RJ.
               </p>
-              <p>
+              <p className="text-pretty">
                 O Laboratório São Lucas possui uma sede técnica – Unidade Matriz e uma unidade de
                 atendimento ao cliente no Várzea Shopping além de parcerias em clínicas na cidade e
-                no interior.
+                no{'\u00A0'}interior.
               </p>
-              <p>
+              <p className="text-pretty">
                 Está inscrito nos programas de qualidade da SBAC: Sociedade Brasileira de Análises
-                Clínicas e SBPC: Sociedade Brasileira de Patologia Clínica.
+                Clínicas e SBPC: Sociedade Brasileira de Patologia{'\u00A0'}Clínica.
               </p>
             </div>
           </ParallaxReveal>

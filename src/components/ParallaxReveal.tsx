@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 
 export type ParallaxDirection = 'up' | 'left' | 'right';
 
@@ -22,22 +22,22 @@ export const ParallaxReveal: React.FC<ParallaxRevealProps> = ({
     return <div className={className}>{children}</div>;
   }
 
-  const initialX = direction === 'left' ? -20 : direction === 'right' ? 20 : 0;
-  const initialY = direction === 'up' ? 16 : 0;
+  const initialX = direction === 'left' ? -14 : direction === 'right' ? 14 : 0;
+  const initialY = direction === 'up' ? 12 : 0;
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, x: initialX, y: initialY }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{
-        duration: 0.45,
-        delay: Math.min(delay, 0.16),
+        duration: 0.34,
+        delay: Math.min(delay, 0.12),
         ease: [0.16, 1, 0.3, 1],
       }}
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 };
