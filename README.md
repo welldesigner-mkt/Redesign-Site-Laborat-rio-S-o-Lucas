@@ -12,7 +12,7 @@
 
 # Laboratório São Lucas | Redesign & Front-End Case Study
 
-**Qualidade, tecnologia e acolhimento para uma vida mais saudável — agora em uma arquitetura web moderna de `1440px`, com busca instantânea em 370 exames laboratoriais.**
+**Qualidade, tecnologia e acolhimento para uma vida mais saudável — agora em uma arquitetura web moderna de `1440px`, com busca instantânea em 361 exames laboratoriais.**
 
 <p>
   <a href="https://saolucas.net/site/" target="_blank" rel="noreferrer">
@@ -40,7 +40,7 @@
 
 </div>
 
-> **Contexto de Portfólio:** Este projeto é um **redesign completo do site oficial anterior do Laboratório São Lucas ([saolucas.net/site](https://saolucas.net/site/))**, construído originalmente em WordPress/Divi. Todos os ativos visuais reais (equipe, unidades e 15 convênios) e o manual clínico com 370 exames foram preservados e migrados para uma SPA moderna em React + TypeScript.
+> **Contexto de Portfólio:** Este projeto é um **redesign completo do site oficial anterior do Laboratório São Lucas ([saolucas.net/site](https://saolucas.net/site/))**, construído originalmente em WordPress/Divi. Todos os ativos visuais reais (equipe, unidades e 15 convênios) e o manual clínico com 361 exames higienizados e estruturados foram preservados e migrados para uma SPA moderna em React + TypeScript.
 
 ---
 
@@ -50,9 +50,9 @@ O **Laboratório São Lucas** atua em Teresópolis (RJ) desde 1980 em medicina d
 
 **O que este redesign resolve em relação ao site legado:**
 
-- **Transforma uma parede de texto em um catálogo visual pesquisável:** o manual oficial de **370 exames laboratoriais** ([saolucas.net/site/exames/](https://saolucas.net/site/exames/)) deixou de ser uma página estática pesada sem filtro para se tornar uma interface em grade de 3 colunas com busca em tempo real, índice alfabético `A–V` e modal clínico estruturado.
-- **Unifica a navegação em `1440px`:** barra superior fixa e limpa com 6 rotas essenciais (`Sobre nós`, `Unidades`, `Exames`, `Coleta Domiciliar`, `Resultados` e `Convênios`), eliminando menus dispersos e ruído visual.
-- **Destaca os pontos de atendimento ativos:** evidencia em cards amplos as duas unidades ativas (**Matriz** e **Shopping Várzea**) e exibe os 15 convênios aceitos em marquee automático contínuo.
+- **Transforma uma parede de texto em um catálogo visual pesquisável:** o manual oficial de **361 exames laboratoriais** ([saolucas.net/site/exames/](https://saolucas.net/site/exames/)) deixou de ser uma página estática pesada sem filtro para se tornar uma interface em grade de 3 colunas com busca em tempo real, atalhos populares, filtros rápidos (`Todos`, `Sem jejum`, `Com jejum`, `Sangue`, `Urina`), cópia rápida do preparo e modal clínico estruturado.
+- **Unifica a navegação em `1440px`:** barra superior fixa e limpa com 6 rotas essenciais (`Sobre nós`, `Unidades`, `Exames`, `Coleta Domiciliar`, `Resultados` e `Convênios`), atalho direto para **Ver resultados** no Hero e seção de **Perguntas Frequentes (FAQ)** na Home.
+- **Destaca os pontos de atendimento ativos:** evidencia em cards amplos as duas unidades em Teresópolis (**Matriz** e **Shopping Várzea**) com endereço completo, links diretos para **Google Maps** e marquee automático contínuo dos 15 convênios aceitos.
 - **Valida o agendamento de coleta domiciliar:** formulário com validação tipada que monta automaticamente a mensagem formatada para envio direto pelo WhatsApp oficial.
 
 ---
@@ -88,9 +88,9 @@ Comparativo direto lado a lado entre a versão anterior publicada em produção 
 | Dimensão | Site Legado (`saolucas.net/site/`) | Novo Redesign (`React 19 + Vite 8 + Tailwind v4`) |
 | :--- | :--- | :--- |
 | **Arquitetura** | WordPress + Divi com carregamento acoplado de página única | SPA em **React 19 + TypeScript** com *code splitting* (`React.lazy` em `/exames`) |
-| **Manual de Exames** | 370 exames empilhados em texto corrido sem busca instantânea | Grade visual de **3 colunas**, barra de busca no cabeçalho, índice `A–V` e modal clínico |
-| **Grid & Tipografia** | Blocos WordPress fragmentados e múltiplas fontes | Grid uniforme em **`1440px`**, tipografia única **Manrope** (`300–800`) e `tabular-nums` |
-| **Unidades & Convênios** | Listagem textual com referência desatualizada de unidade | Cards em destaque para **Matriz** e **Shopping Várzea** + marquee contínuo dos **15 convênios** |
+| **Manual de Exames** | 370 linhas empilhadas em texto corrido sem busca instantânea | Catálogo higienizado (**361 exames**), grade visual de **3 colunas**, busca com atalhos, filtros rápidos e modal com **Copiar preparo** |
+| **Grid & Tipografia** | Blocos WordPress fragmentados e múltiplas fontes | Grid uniforme em **`1440px`**, tipografia única **Manrope** (`300–800`), FAQ acessível e `tabular-nums` |
+| **Unidades & Convênios** | Listagem textual com referência desatualizada de unidade | Cards em destaque para **Matriz** e **Shopping Várzea** com links para **Google Maps** + marquee contínuo dos **15 convênios** |
 | **Conversão & WhatsApp** | Links simples sem estruturação de pedido | Formulário validado de coleta domiciliar com payload formatado para WhatsApp |
 
 ---
@@ -144,21 +144,22 @@ laboratorio-sao-lucas/
 │   ├── components/
 │   │   ├── pages/                     # SobrePage, UnidadesPage, ExamesPage, ColetaPage, ConveniosPage, ResultadosPage
 │   │   ├── AboutSection.tsx           # História e composição vetorial HTML/CSS "+40 anos"
+│   │   ├── FaqSection.tsx             # Acordeão acessível de Perguntas Frequentes na Home
 │   │   ├── FloatingWhatsApp.tsx       # Botão flutuante com ícone vetorial oficial
 │   │   ├── Footer.tsx                 # Rodapé institucional, atalhos e horários
-│   │   ├── HeroSection.tsx            # Hero 1440px com fotografia em altura total
+│   │   ├── HeroSection.tsx            # Hero 1440px com CTAs de agendamento e resultados
 │   │   ├── InsurancesSection.tsx      # Marquee contínuo automático dos 15 convênios
-│   │   ├── InteractiveModal.tsx       # Modal acessível (contato e detalhes das unidades)
+│   │   ├── InteractiveModal.tsx       # Modal acessível (contato e detalhes das unidades com Maps)
 │   │   ├── Navbar.tsx                 # Barra fixa 1440px e menu mobile acessível
 │   │   ├── ParallaxReveal.tsx         # Animações sutis de entrada com suporte a reduced-motion
 │   │   ├── SaoLucasLogo.tsx           # Logomarca oficial do laboratório
 │   │   ├── ServicesSection.tsx        # Cards interativos "Veja como podemos ajudar"
 │   │   ├── TestimonialsSection.tsx    # Avaliações verificadas de pacientes no Google
-│   │   ├── UnitsSection.tsx           # Cards Matriz e Shopping Várzea na Home
+│   │   ├── UnitsSection.tsx           # Cards Matriz e Shopping Várzea com endereço na Home
 │   │   └── WhatsAppIcon.tsx           # Ícone SVG oficial do WhatsApp
 │   ├── data/
-│   │   ├── examsManual.ts             # 370 exames laboratoriais migrados de saolucas.net/site/exames/
-│   │   ├── saoLucasData.ts            # Rotas, unidades, convênios, avaliações e validações puras
+│   │   ├── examsManual.ts             # 361 exames laboratoriais higienizados de saolucas.net/site/exames/
+│   │   ├── saoLucasData.ts            # Rotas, unidades, Maps, FAQ, filtros e validações puras
 │   │   └── saoLucasData.test.ts       # Testes unitários (node:test)
 │   ├── hooks/
 │   │   └── useDialogA11y.ts           # Bloqueio de rolagem, inert, Esc e restauração de foco

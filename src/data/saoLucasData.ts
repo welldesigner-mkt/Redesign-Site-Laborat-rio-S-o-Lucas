@@ -86,7 +86,7 @@ export const LOGO_WHITE = '/src/assets/sao-lucas/logo-rodape.png';
 export const LOGO_DARK = '/src/assets/sao-lucas/logo-escuro.png';
 export const HERO_IMAGE = '/src/assets/sao-lucas/hero-equipe.jpg';
 export const ABOUT_HOME_IMAGE = '/src/assets/sao-lucas/sobre-recepcao.jpg';
-export const ABOUT_IMAGE = '/src/assets/sao-lucas/sobre.png';
+export const ABOUT_IMAGE = '/src/assets/sao-lucas/sobre.webp';
 export const VIVIANE_IMAGE = '/src/assets/sao-lucas/viviane-maciel.jpg';
 export const COLETA_IMAGE = '/src/assets/sao-lucas/card-coleta.jpg';
 

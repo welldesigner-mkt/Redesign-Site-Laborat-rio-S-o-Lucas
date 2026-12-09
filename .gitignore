@@ -7,3 +7,6 @@ coverage/
 *.tsbuildinfo
 .env*
 !.env.example
+.playwright-cli/
+.aistudio/
+

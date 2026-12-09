@@ -12,7 +12,7 @@
 
 # Laboratório São Lucas | Redesign & Front-End Case Study
 
-**Diagnostic precision, modern `1440px` visual hierarchy, and instant search across 370 clinical laboratory exams.**
+**Diagnostic precision, modern `1440px` visual hierarchy, and instant search across 361 clinical laboratory exams.**
 
 <p>
   <a href="https://saolucas.net/site/" target="_blank" rel="noreferrer">
@@ -40,7 +40,7 @@
 
 </div>
 
-> **Portfolio Context:** This project is a **complete redesign of Laboratório São Lucas's legacy WordPress website ([saolucas.net/site](https://saolucas.net/site/))**, preserving authentic brand photography, 15 insurance partners, and the official 370-exam manual inside a fast React 19 + TypeScript application.
+> **Portfolio Context:** This project is a **complete redesign of Laboratório São Lucas's legacy WordPress website ([saolucas.net/site](https://saolucas.net/site/))**, preserving authentic brand photography, 15 insurance partners, and the cleaned official 361-exam manual inside a fast React 19 + TypeScript application.
 
 ---
 
@@ -50,9 +50,9 @@
 
 **What this redesign improves over the legacy website:**
 
-- **Turns a dense text dump into a visual searchable directory:** all **370 clinical exams** from [saolucas.net/site/exames/](https://saolucas.net/site/exames/) are indexed inside `/exames` with real-time search, an `A–V` index bar, scannable 3-column summary cards, and an accessible detail dialog.
-- **Unifies layout inside a `1440px` grid:** clean sticky navbar across 6 core routes (`Sobre nós`, `Unidades`, `Exames`, `Coleta Domiciliar`, `Resultados`, `Convênios`) without fragmented WordPress widgets or editorial noise.
-- **Highlights active collection units & health plans:** large visual cards spotlighting the two active units (**Matriz** and **Shopping Várzea**) alongside a continuous automatic marquee for all 15 accepted plans.
+- **Turns a dense text dump into a visual searchable directory:** all **361 cleaned clinical exams** from [saolucas.net/site/exames/](https://saolucas.net/site/exames/) are indexed inside `/exames` with real-time search, popular query shortcuts, quick category filters (`Todos`, `Sem jejum`, `Com jejum`, `Sangue`, `Urina`), one-click prep copying, scannable 3-column summary cards, and an accessible detail dialog.
+- **Unifies layout inside a `1440px` grid:** clean sticky navbar across 6 core routes (`Sobre nós`, `Unidades`, `Exames`, `Coleta Domiciliar`, `Resultados`, `Convênios`), a direct **Ver resultados** Hero CTA, and an accessible Home **FAQ** section.
+- **Highlights active collection units & health plans:** large visual cards spotlighting the two Teresópolis units (**Matriz** and **Shopping Várzea**) with full street addresses, direct **Google Maps** links, and a continuous automatic marquee for all 15 accepted plans.
 - **Streamlines home collection requests:** validated patient intake form producing pre-formatted WhatsApp booking payloads.
 
 ---
@@ -88,9 +88,9 @@ Side-by-side comparison contrasting the legacy WordPress pages with the Figma-dr
 | Area | Legacy Site (`saolucas.net/site/`) | New Redesign (`React 19 + Vite 8 + Tailwind v4`) |
 | :--- | :--- | :--- |
 | **Architecture** | WordPress + Divi coupled page loads | Modular **React 19 + TypeScript** SPA with route-level `React.lazy` on `/exames` |
-| **Exam Directory** | Static 370-exam text list with no live filter | 3-column visual cards, prominent hero search, `A–V` filter bar & detail dialog |
-| **Grid & Typeface** | Fragmented WordPress blocks | Consistent **`1440px`** container, unified **Manrope** font (`300–800`), `tabular-nums` |
-| **Units & Insurances** | Plain text listing including outdated clinic info | Visual showcase for **Matriz** & **Shopping Várzea** + auto-scrolling 15-plan marquee |
+| **Exam Directory** | Static 370-line text list with no live filter | Cleaned **361-exam** catalog, 3-column cards, prominent search, quick prep/sample filters & copy-prep dialog |
+| **Grid & Typeface** | Fragmented WordPress blocks | Consistent **`1440px`** container, unified **Manrope** font (`300–800`), accessible FAQ & `tabular-nums` |
+| **Units & Insurances** | Plain text listing including outdated clinic info | Visual showcase for **Matriz** & **Shopping Várzea** with **Google Maps** links + auto-scrolling 15-plan marquee |
 | **Booking Flow** | Generic links without pre-validation | Validated home-collection intake generating formatted WhatsApp messages |
 
 ---
