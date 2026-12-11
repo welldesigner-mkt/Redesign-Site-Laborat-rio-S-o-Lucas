@@ -4,7 +4,7 @@
   <strong>🇧🇷 Português</strong> · <a href="./README.en.md">🇺🇸 English Version</a>
 </p>
 
-<a href="https://saolucas.net/site/" target="_blank" rel="noreferrer">
+<a href="https://saolucaslaboratorios.netlify.app/" target="_blank" rel="noreferrer">
   <img src="./.github/assets/readme-banner.png" alt="Laboratório São Lucas — Redesign Web Desktop e Mobile" width="100%" />
 </a>
 
@@ -15,6 +15,9 @@
 **Qualidade, tecnologia e acolhimento para uma vida mais saudável — agora em uma arquitetura web moderna de `1440px`, com busca instantânea em 361 exames laboratoriais.**
 
 <p>
+  <a href="https://saolucaslaboratorios.netlify.app/" target="_blank" rel="noreferrer">
+    <img src="https://img.shields.io/badge/Acessar_Site_Publicado_%E2%86%97-2BB0ED?style=for-the-badge&logo=netlify&logoColor=081130" alt="Acessar site publicado em saolucaslaboratorios.netlify.app" />
+  </a>
   <a href="https://saolucas.net/site/" target="_blank" rel="noreferrer">
     <img src="https://img.shields.io/badge/Site_Legado_(Refer%C3%AAncia)_%E2%86%97-141F48?style=for-the-badge&logo=wordpress&logoColor=2BB0ED" alt="Site Legado saolucas.net/site" />
   </a>
@@ -64,7 +67,9 @@ O **Laboratório São Lucas** atua em Teresópolis (RJ) desde 1980 em medicina d
 Navegação fluida pela Home, carrossel contínuo de convênios, destaque das unidades, busca em tempo real no catálogo `/exames` e abertura das orientações clínicas completas:
 
 <div align="center">
-  <img src="./.github/assets/sao-lucas-demo.gif" alt="Demonstração em vídeo do novo site do Laboratório São Lucas: Home, busca de exames e modal de preparo" width="100%" />
+  <a href="https://saolucaslaboratorios.netlify.app/" target="_blank" rel="noreferrer">
+    <img src="./.github/assets/sao-lucas-demo.gif" alt="Demonstração em vídeo do novo site do Laboratório São Lucas: Home, busca de exames e modal de preparo" width="100%" />
+  </a>
 </div>
 
 ### Site Legado de Origem (`saolucas.net/site/`)
@@ -100,7 +105,9 @@ Comparativo direto lado a lado entre a versão anterior publicada em produção 
 ### Catálogo Visual de Exames (`/exames`)
 
 <div align="center">
-  <img src="./.github/assets/exames-preview.png" alt="Catálogo visual de exames laboratoriais com campo de busca em destaque e grade em 3 colunas" width="100%" />
+  <a href="https://saolucaslaboratorios.netlify.app/" target="_blank" rel="noreferrer">
+    <img src="./.github/assets/exames-preview.png" alt="Catálogo visual de exames laboratoriais com campo de busca em destaque e grade em 3 colunas" width="100%" />
+  </a>
 </div>
 
 ### Paleta de Cores

@@ -4,7 +4,7 @@
   <a href="./README.md">🇧🇷 Versão em Português</a> · <strong>🇺🇸 English</strong>
 </p>
 
-<a href="https://saolucas.net/site/" target="_blank" rel="noreferrer">
+<a href="https://saolucaslaboratorios.netlify.app/" target="_blank" rel="noreferrer">
   <img src="./.github/assets/readme-banner.png" alt="Laboratório São Lucas — Desktop and Mobile Web Redesign" width="100%" />
 </a>
 
@@ -15,6 +15,9 @@
 **Diagnostic precision, modern `1440px` visual hierarchy, and instant search across 361 clinical laboratory exams.**
 
 <p>
+  <a href="https://saolucaslaboratorios.netlify.app/" target="_blank" rel="noreferrer">
+    <img src="https://img.shields.io/badge/View_Live_Site_%E2%86%97-2BB0ED?style=for-the-badge&logo=netlify&logoColor=081130" alt="View live site at saolucaslaboratorios.netlify.app" />
+  </a>
   <a href="https://saolucas.net/site/" target="_blank" rel="noreferrer">
     <img src="https://img.shields.io/badge/Legacy_Site_(Reference)_%E2%86%97-141F48?style=for-the-badge&logo=wordpress&logoColor=2BB0ED" alt="Legacy Site saolucas.net/site" />
   </a>
@@ -64,7 +67,9 @@
 Smooth walkthrough of the redesigned Home page, continuous insurance marquee, unit spotlights, instant `/exames` search, and structured clinical detail modal:
 
 <div align="center">
-  <img src="./.github/assets/sao-lucas-demo.gif" alt="Walkthrough GIF of the redesigned Laboratório São Lucas website and exam search" width="100%" />
+  <a href="https://saolucaslaboratorios.netlify.app/" target="_blank" rel="noreferrer">
+    <img src="./.github/assets/sao-lucas-demo.gif" alt="Walkthrough GIF of the redesigned Laboratório São Lucas website and exam search" width="100%" />
+  </a>
 </div>
 
 ### Legacy Origin Website (`saolucas.net/site/`)
@@ -100,7 +105,9 @@ Side-by-side comparison contrasting the legacy WordPress pages with the Figma-dr
 ### Visual Exam Directory (`/exames`)
 
 <div align="center">
-  <img src="./.github/assets/exames-preview.png" alt="Visual 3-column exam directory with prominent search input" width="100%" />
+  <a href="https://saolucaslaboratorios.netlify.app/" target="_blank" rel="noreferrer">
+    <img src="./.github/assets/exames-preview.png" alt="Visual 3-column exam directory with prominent search input" width="100%" />
+  </a>
 </div>
 
 ### Color Palette & Craft Decisions
